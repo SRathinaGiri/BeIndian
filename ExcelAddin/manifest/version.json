@@ -1,0 +1,14 @@
+{
+  "name": "BeIndian Excel Add-in",
+  "version": "1.0.0",
+  "build_date": "2026-08-11",
+  "workbook": "dist/BeIndian_Excel_Addin_Source_v1.0.0.xlsm",
+  "addin": "dist/BeIndian_Excel_Addin_v1.0.0.xlam",
+  "help_workbook": "dist/BeIndian_Excel_Addin_Help_v1.0.0.xlsx",
+  "source_template": "BeIndian2.0.xltx",
+  "status": "release",
+  "notes": [
+    "Excel Add-in v1.0.0 for Excel 2019 and later on Windows.",
+    "Ribbon and userform workflow is the recommended user interface."
+  ]
+}
