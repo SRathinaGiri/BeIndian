@@ -1,15 +1,36 @@
 # Be Indian – Excel Audit Tool
 
-**100 ready-to-use Excel LAMBDA functions for auditors, forensic accountants and finance professionals, with an Indian flavour.**
+**100 ready-to-use Excel functions for auditors, forensic accountants and finance professionals, with an Indian flavour.**
 
-Be Indian is an Excel template (`.xltx`) that brings many Computer Aided Audit Tool (CAAT) features — the kind you'd normally get from dedicated tools like IDEA or ACL — into plain Microsoft Excel. It uses dynamic arrays, `LET` and `LAMBDA`, so there are **no macros, no add-ins and no VBA**: the functions are workbook-scoped named formulas that work like built-in Excel functions.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![ICAI CA PracTo](https://img.shields.io/badge/ICAI-CA%20PracTo%20(Aug%202026)-blue.svg)](https://cmp.icai.org/ca-practo-archive/)
+
+Be Indian brings many Computer Aided Audit Tool (CAAT) features — the kind you'd normally get from dedicated tools like IDEA or ACL — into plain Microsoft Excel. It comes in **two editions** with the same `BI_` function set:
+
+| | **LAMBDA Template** | **Excel Add-in** |
+|---|---|---|
+| **File** | [`BeIndian2.0.xltx`](BeIndian2.0.xltx) | [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam) |
+| **Version** | 2.0 (25 October 2023) | 1.0.0 (11 August 2026) |
+| **Built with** | `LAMBDA`, `LET` and dynamic arrays; no macros | VBA user-defined functions plus a **BeIndian** ribbon tab with input forms |
+| **Excel needed** | Microsoft 365 or Excel 2024 (Excel 2021 and earlier lack `LAMBDA`/`VSTACK`) | Excel 2019, 2021 or Microsoft 365, **on Windows** |
+| **Best for** | Formula-first users on Microsoft 365, including Excel for Mac/web | Users on older Excel, or who prefer ribbon buttons and forms to typing formulas |
+
+> ⚠️ **Use one edition at a time.** Both use the same `BI_` names. If the template and the add-in are open in the same Excel session, Excel may resolve a formula to the template's LAMBDA instead of the add-in's VBA function, which makes results confusing.
+
+**Author:** CA S. Rathinagiri  **License:** [MIT](LICENSE)
+
+![BeIndian Excel Add-in](ExcelAddin/ScreenShots/BeIndianCollection.jpg)
+
+---
+
+## Featured in ICAI's CA PracTo
+
+The add-in is listed as **"BeIndian Audit Utility (Excel Add-in)"** in the [CA PracTo archive](https://cmp.icai.org/ca-practo-archive/) (August 2026) of the Committee for Members in Practice (CMP), ICAI. CA PracTo is the CMP's initiative for sharing free practice tools with members, each with a practical session and a Q&A session.
 
 | | |
 |---|---|
-| **Version** | 2.0 (published 25 October 2023) |
-| **Author** | CA S. Rathinagiri |
-| **Requires** | Microsoft 365 Excel or Excel 2024 (needs `LAMBDA`, `LET`, `VSTACK` and dynamic arrays; Excel 2021 and earlier will not work) |
-| **Cost** | Free |
+| Download (CMP's Google Drive) | [BeIndian folder](https://drive.google.com/drive/folders/1D-3omS0O-bKFXRE5KKFdXBCj23K454b4?usp=drive_link) |
+| Practical session, 19 August 2026 | [Watch on ICAI TV](https://icaitv.com/video/ca-practo-practical-session-on-be-indian-utility-19th-august-2026) |
 
 ---
 
@@ -17,8 +38,17 @@ Be Indian is an Excel template (`.xltx`) that brings many Computer Aided Audit T
 
 ```
 BeIndian/
-├── BeIndian2.0.xltx          # The template: the BI_ function library + a demo/help sheet for each function
+├── BeIndian2.0.xltx          # LAMBDA template: the BI_ function library + a demo/help sheet for each function
 ├── BeIndian2.0.pdf           # Full user guide (115 pages): syntax, parameters and a worked example for every function
+├── LICENSE                   # MIT
+├── ExcelAddin/               # VBA Excel Add-in edition (merged from the former BeIndian-ExcelAddin repo)
+│   ├── dist/                 # Ready-to-install .xlam, source .xlsm and help workbook
+│   ├── src/                  # Exported VBA modules, UserForms and ribbon XML/icons
+│   ├── output/pdf/           # Installation guide (PDF)
+│   ├── ScreenShots/          # Ribbon and form screenshots
+│   ├── BeIndian_Help.xlsx    # Help workbook with a worked example for every function
+│   ├── manifest/, analysis/  # Version metadata and port-verification artefacts
+│   └── README.md             # Add-in details: layout, usage, verification status
 └── PowerBI/
     └── YouTubeSeries/        # Companion files for the "Be Indian" YouTube series
         ├── BeIndian_002.pbix … BeIndian_005.pbix
@@ -29,9 +59,22 @@ BeIndian/
 
 ---
 
-## Getting started
+## Getting started: Excel Add-in (Excel 2019 and later, Windows)
 
-You can use the functions in two ways:
+1. Download [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam).
+2. **Unblock it first:** right-click the file → **Properties** → tick **Unblock** → **OK**. Windows blocks macros in downloaded files otherwise.
+3. In Excel: **File → Options → Add-ins** → *Manage:* **Excel Add-ins** → **Go…** → **Browse…** → select the `.xlam` → make sure it is ticked → **OK**.
+4. A **BeIndian** tab appears on the ribbon.
+
+To use it, select your input range and click a ribbon button. The form fills in the input from your selection, and by default writes output one column to the right; tick **New sheet** to leave the source sheet untouched. For Altman, Beneish, Ohlson and Piotroski, create the score template first, fill in the values, then run the calculation. Most functions can also be typed straight into cells as `=BI_...` formulas.
+
+A step-by-step guide with screenshots is in [`ExcelAddin/output/pdf/BeIndian_Excel_Addin_Installation_Guide_v1.0.0.pdf`](ExcelAddin/output/pdf/BeIndian_Excel_Addin_Installation_Guide_v1.0.0.pdf). For details, see [`ExcelAddin/README.md`](ExcelAddin/README.md).
+
+---
+
+## Getting started: LAMBDA Template (Microsoft 365 / Excel 2024)
+
+You can use the template in two ways:
 
 ### 1. Start a new workbook from the template
 1. Download `BeIndian2.0.xltx`.
@@ -65,13 +108,13 @@ Every function starts with `BI_`, but you don't have to type the prefix — type
 =BI_BeginsWith(FindText, WithinText, [CaseSensitive])
 ```
 
-Each function has its own sheet in the template, with the syntax, parameter descriptions and a worked example (formula cells highlighted in yellow). A **Home** sheet links to every function sheet. `=BI_About()` shows the version and author details.
+Each function has its own sheet in the template, with the syntax, parameter descriptions and a worked example (formula cells highlighted in yellow). A **Home** sheet links to every function sheet. `=BI_About()` shows the version and author details. The worked examples are also in [`ExcelAddin/BeIndian_Help.xlsx`](ExcelAddin/BeIndian_Help.xlsx).
 
 ---
 
 ## Function reference
 
-100 functions in 10 categories. See [`BeIndian2.0.pdf`](BeIndian2.0.pdf) for the full syntax and examples.
+100 functions in 10 categories, available in both editions. See [`BeIndian2.0.pdf`](BeIndian2.0.pdf) for the full syntax and examples.
 
 ### Forensic Audit (23)
 | Area | Functions |
@@ -111,6 +154,8 @@ Each function has its own sheet in the template, with the syntax, parameter desc
 
 ## Video series (YouTube)
 
+For the ICAI TV practical session on the add-in, see [Featured in ICAI's CA PracTo](#featured-in-icais-ca-practo) above.
+
 Full playlist: <https://www.youtube.com/playlist?list=PLsWNJcEPVfiAblhgOAdMC_t1olzBva50t>
 
 | # | Topic | Companion file |
@@ -147,6 +192,6 @@ Suggestions, bug reports and ideas for new functions are welcome. Open an [issue
 
 ---
 
-## Disclaimer
+## License and disclaimer
 
-This template is **free to use** and comes **with no warranties or guarantees of any kind**. Check every result before you rely on it for audit, forensic, tax or financial decisions. Professional judgement remains with the user.
+Released under the [MIT License](LICENSE). Be Indian is **free to use** and comes **with no warranties or guarantees of any kind**. Check every result before you rely on it for audit, forensic, tax or financial decisions. Professional judgement remains with the user.
