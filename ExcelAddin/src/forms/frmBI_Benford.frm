@@ -28,29 +28,8 @@ Private Sub UserForm_Initialize()
     Me.cmbTest.AddItem "Summary/Summation Test"
     Me.cmbTest.ListIndex = 0
     Me.chkChart.value = True
-    If TypeName(Selection) = "Range" Then Me.txtRange.Text = Selection.Address(External:=True)
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
-End Sub
-
-Private Sub cmdPickRange_Click()
-    PickRangeInto Me.txtRange, "Select the Benford input range"
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    PickRangeInto Me.txtOutput, "Select the output top-left cell"
-End Sub
-
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, "BeIndian Benford Analysis", Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
+    If TypeName(Selection) = "Range" Then Me.txtRange.Text = Selection.Address
+    Me.txtOutput.Text = ActiveCell.Address
 End Sub
 
 Private Sub cmdCancel_Click()

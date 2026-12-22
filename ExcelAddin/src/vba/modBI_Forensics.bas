@@ -33,6 +33,32 @@ End Function
 Private Function BI_F_ToLongArray(ByVal source As Variant) As Long()
     Dim data As Variant, cols() As Long
     Dim r As Long, c As Long, n As Long
+    Dim parts() As String, token As Variant, textValue As String
+
+    If TypeName(source) = "Range" Then
+        If source.Cells.CountLarge = 1 Then source = source.Cells(1, 1).Value2
+    End If
+
+    If Not IsArray(source) Then
+        textValue = Trim$(CStr(source))
+        textValue = Replace(textValue, "{", vbNullString)
+        textValue = Replace(textValue, "}", vbNullString)
+        textValue = Replace(textValue, ";", ",")
+        If InStr(1, textValue, ",", vbTextCompare) > 0 Then
+            parts = Split(textValue, ",")
+            ReDim cols(1 To UBound(parts) - LBound(parts) + 1)
+            For Each token In parts
+                If Len(Trim$(CStr(token))) > 0 Then
+                    n = n + 1
+                    cols(n) = CLng(Trim$(CStr(token)))
+                End If
+            Next token
+            ReDim Preserve cols(1 To n)
+            BI_F_ToLongArray = cols
+            Exit Function
+        End If
+    End If
+
     data = BI_F_SourceTo2D(source)
     ReDim cols(1 To UBound(data, 1) * UBound(data, 2))
     For r = 1 To UBound(data, 1)
@@ -43,6 +69,18 @@ Private Function BI_F_ToLongArray(ByVal source As Variant) As Long()
     Next r
     ReDim Preserve cols(1 To n)
     BI_F_ToLongArray = cols
+End Function
+
+Private Function BI_F_ToLongScalar(ByVal source As Variant) As Long
+    Dim data As Variant
+    If TypeName(source) = "Range" Then
+        BI_F_ToLongScalar = CLng(source.Cells(1, 1).Value2)
+    ElseIf IsArray(source) Then
+        data = BI_F_SourceTo2D(source)
+        BI_F_ToLongScalar = CLng(data(1, 1))
+    Else
+        BI_F_ToLongScalar = CLng(source)
+    End If
 End Function
 
 Private Function BI_F_KeyFromColumns(ByRef data As Variant, ByVal rowIndex As Long, ByRef cols() As Long) As String
@@ -653,14 +691,15 @@ End Function
 ' * Parameters: Data - Source table; TestColumns - same columns; DifferentColumn - column expected to differ.
 ' * Returns: Unique suspicious combinations.
 ' */
-Public Function BI_SameSameDifferentTest(ByVal Data As Variant, ByVal TestColumns As Variant, ByVal DifferentColumn As Long) As Variant
+Public Function BI_SameSameDifferentTest(ByVal Data As Variant, ByVal TestColumns As Variant, ByVal DifferentColumn As Variant) As Variant
     On Error GoTo ErrHandler
     Dim src As Variant, cols() As Long, groupValues As Object, comboSeen As Object, comboGroup As Object
     Dim comboRows As Collection
-    Dim r As Long, c As Long, key As Variant, outRow As Long, result() As Variant
+    Dim r As Long, c As Long, key As Variant, outRow As Long, result() As Variant, diffCol As Long
     Dim comboKey As String, item As Variant
     src = BI_F_SourceTo2D(Data)
     cols = BI_F_ToLongArray(TestColumns)
+    diffCol = BI_F_ToLongScalar(DifferentColumn)
     Set groupValues = CreateObject("Scripting.Dictionary")
     Set comboSeen = CreateObject("Scripting.Dictionary")
     Set comboGroup = CreateObject("Scripting.Dictionary")
@@ -669,8 +708,8 @@ Public Function BI_SameSameDifferentTest(ByVal Data As Variant, ByVal TestColumn
         If Not groupValues.Exists(key) Then
             groupValues.Add key, CreateObject("Scripting.Dictionary")
         End If
-        groupValues(key)(UCase$(CStr(src(r, DifferentColumn)))) = True
-        comboKey = key & "<^DIFF^>" & UCase$(CStr(src(r, DifferentColumn)))
+        groupValues(key)(UCase$(CStr(src(r, diffCol)))) = True
+        comboKey = key & "<^DIFF^>" & UCase$(CStr(src(r, diffCol)))
         If Not comboSeen.Exists(comboKey) Then
             comboSeen.Add comboKey, r
             comboGroup.Add comboKey, key
@@ -695,7 +734,7 @@ Public Function BI_SameSameDifferentTest(ByVal Data As Variant, ByVal TestColumn
         For c = LBound(cols) To UBound(cols)
             result(outRow, c - LBound(cols) + 1) = src(r, cols(c))
         Next c
-        result(outRow, UBound(cols) - LBound(cols) + 2) = src(r, DifferentColumn)
+        result(outRow, UBound(cols) - LBound(cols) + 2) = src(r, diffCol)
     Next item
 
     BI_SameSameDifferentTest = BI_TakeRows(result, outRow)

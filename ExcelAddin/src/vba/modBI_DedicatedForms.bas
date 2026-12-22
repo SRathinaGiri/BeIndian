@@ -808,3 +808,27 @@ Public Sub BI_Tool_Form_F101(control As IRibbonControl)
 ErrHandler:
     MsgBox "BI_ZScore form failed: " & Err.Description, vbExclamation, "BeIndian"
 End Sub
+
+Public Sub BI_Tool_Form_F102(control As IRibbonControl)
+    On Error GoTo ErrHandler
+    frmBI_F102.Show
+    Exit Sub
+ErrHandler:
+    MsgBox "BI_TopNByCategory form failed: " & Err.Description, vbExclamation, "BeIndian"
+End Sub
+
+Public Sub BI_Tool_Form_F103(control As IRibbonControl)
+    On Error GoTo ErrHandler
+    frmBI_F103.Show
+    Exit Sub
+ErrHandler:
+    MsgBox "BI_ProductInterest form failed: " & Err.Description, vbExclamation, "BeIndian"
+End Sub
+
+Public Sub BI_Tool_Form_F104(control As IRibbonControl)
+    On Error GoTo ErrHandler
+    frmBI_F104.Show
+    Exit Sub
+ErrHandler:
+    MsgBox "BI_DebtorsFIFO form failed: " & Err.Description, vbExclamation, "BeIndian"
+End Sub

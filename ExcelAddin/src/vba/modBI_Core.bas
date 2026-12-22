@@ -1,7 +1,7 @@
 Attribute VB_Name = "modBI_Core"
 Option Explicit
 
-Public Const BI_VERSION As String = "1.0.0 (Excel Add-in)"
+Public Const BI_VERSION As String = "1.1.0 (Excel Add-in)"
 
 '/**
 ' * Description: Returns add-in metadata.
@@ -15,7 +15,7 @@ Public Function BI_About() As Variant
     result(3, 1) = "Author": result(3, 2) = "CA S. Rathinagiri"
     result(4, 1) = "Copyright": result(4, 2) = "None. 100% Free without warranties"
     result(5, 1) = "Port": result(5, 2) = "Pure VBA Excel Add-in"
-    result(6, 1) = "Build Date": result(6, 2) = "2026-05-07"
+    result(6, 1) = "Build Date": result(6, 2) = "2026-10-20"
     BI_About = result
 End Function
 

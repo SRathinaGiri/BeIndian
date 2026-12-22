@@ -20,8 +20,8 @@ Private Sub UserForm_Initialize()
     If Len(Me.Tag) = 0 Then Me.Tag = "Altman"
     Me.txtModel.Text = Me.Tag
     Me.txtModel.Locked = True
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
-    If TypeName(Selection) = "Range" Then Me.txtData.Text = Selection.Address(External:=True)
+    Me.txtOutput.Text = ActiveCell.Address
+    If TypeName(Selection) = "Range" Then Me.txtData.Text = Selection.Address
     ConfigureModel
 End Sub
 
@@ -31,32 +31,6 @@ Private Sub ConfigureModel()
     Me.lblData.Caption = IIf(twoRange, "Last year", "Data range")
     Me.lblCurrent.Visible = twoRange
     Me.txtCurrent.Visible = twoRange
-    Me.cmdPickCurrent.Visible = twoRange
-End Sub
-
-Private Sub cmdPickData_Click()
-    PickRangeInto Me.txtData, "Select the input range"
-End Sub
-
-Private Sub cmdPickCurrent_Click()
-    PickRangeInto Me.txtCurrent, "Select the current year range"
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    PickRangeInto Me.txtOutput, "Select the output top-left cell"
-End Sub
-
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, "BeIndian Score Calculator", Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
 End Sub
 
 Private Sub cmdTemplate_Click()

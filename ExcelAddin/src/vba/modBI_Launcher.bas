@@ -12,7 +12,7 @@ ErrHandler:
 End Sub
 
 Public Function BI_LauncherFunctionList() As Variant
-    Dim result(1 To 101, 1 To 3) As Variant
+    Dim result(1 To 104, 1 To 3) As Variant
     result(1, 1) = "BI_About"
     result(1, 2) = "BI_About()"
     result(1, 3) = ""
@@ -86,10 +86,10 @@ Public Function BI_LauncherFunctionList() As Variant
     result(24, 2) = "BI_BenfordLaw_ThirdDigit(BenfordRange)"
     result(24, 3) = "Returns Benford Law for the third digit of a data set."
     result(25, 1) = "BI_BottomN"
-    result(25, 2) = "BI_BottomN(DataRange, IndexColumn, N)"
+    result(25, 2) = "BI_BottomN(DataRange, IndexColumn, N, HasHeader)"
     result(25, 3) = "Returns Bottom N ranked rows of a column of data."
     result(26, 1) = "BI_BottomPercent"
-    result(26, 2) = "BI_BottomPercent(Data, IndexColumn, Percent)"
+    result(26, 2) = "BI_BottomPercent(Data, IndexColumn, Percent, HasHeader)"
     result(26, 3) = "Returns Bottom N Percentage of Data"
     result(27, 1) = "BI_Consolidate"
     result(27, 2) = "BI_Consolidate(Function, DataRange1, DataRange2, DataRange3, DataRange4, DataRange5, DataRange6, DataRange7, DataRange8, DataRange9, DataRange10)"
@@ -161,7 +161,7 @@ Public Function BI_LauncherFunctionList() As Variant
     result(49, 2) = "BI_FormulaList(reference)"
     result(49, 3) = "Returns the formula list in the specified range."
     result(50, 1) = "BI_Fuzzy"
-    result(50, 2) = "BI_Fuzzy(a, b, ii, jj, arr)"
+    result(50, 2) = "BI_Fuzzy(Text1, Text2)"
     result(50, 3) = "Returns the number of modifications required to change from first text to second text. This finds Levenshtein distance between two strings."
     result(51, 1) = "BI_GEL1Test"
     result(51, 2) = "BI_GEL1Test(AnalyzeData, RelatedData)"
@@ -290,10 +290,10 @@ Public Function BI_LauncherFunctionList() As Variant
     result(92, 2) = "BI_TextSplitByPositions(Text, Positions)"
     result(92, 3) = "Returns an array of text split by number of positions as in Power Query."
     result(93, 1) = "BI_TopN"
-    result(93, 2) = "BI_TopN(DataRange, IndexColumn, N)"
+    result(93, 2) = "BI_TopN(DataRange, IndexColumn, N, HasHeader)"
     result(93, 3) = "Returns Top N ranked rows of a column of data."
     result(94, 1) = "BI_TopPercent"
-    result(94, 2) = "BI_TopPercent(Data, IndexColumn, Percent)"
+    result(94, 2) = "BI_TopPercent(Data, IndexColumn, Percent, HasHeader)"
     result(94, 3) = "Returns Top N Percentage of Data"
     result(95, 1) = "BI_Unpivot"
     result(95, 2) = "BI_Unpivot(UnpivotData, RemainingData)"
@@ -316,6 +316,15 @@ Public Function BI_LauncherFunctionList() As Variant
     result(101, 1) = "BI_ZScore"
     result(101, 2) = "BI_ZScore(Data, Population)"
     result(101, 3) = "Returns the Z Score of data."
+    result(102, 1) = "BI_TopNByCategory"
+    result(102, 2) = "BI_TopNByCategory(Data, ValueColumn, CategoryColumn, N, HasHeader)"
+    result(102, 3) = "Returns the top N rows by value within each category, largest first. Rows tied with the Nth value are included."
+    result(103, 1) = "BI_ProductInterest"
+    result(103, 2) = "BI_ProductInterest(Dates, Balances, PeriodEnd, AnnualRate, DayBasis, IgnoreNegative)"
+    result(103, 3) = "Calculates interest by the product method: each balance x days until the next date (last balance to PeriodEnd inclusive); interest = total products x rate / day basis. Negative balances are ignored by default."
+    result(104, 1) = "BI_DebtorsFIFO"
+    result(104, 2) = "BI_DebtorsFIFO(Dates, Refs, Debits, Credits, AsOnDate, OnlyUnsettled)"
+    result(104, 3) = "Bill-to-bill FIFO settlement of a debtor ledger: receipts settle the oldest open bills first. Lists each bill with settled amount, balance, status and days, plus total outstanding and unadjusted advance."
     BI_LauncherFunctionList = result
 End Function
 

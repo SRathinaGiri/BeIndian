@@ -45,6 +45,7 @@
           <button label="FormulaList" onAction="BI_Tool_Form_F049" image="img_btnForm49" id="btnMainForm49" />
           <button label="Fuzzy" onAction="BI_Tool_Form_F050" image="img_btnForm50" id="btnMainForm50" />
           <button label="LuhnAlgorithm" onAction="BI_Tool_Form_F061" image="img_btnForm61" id="btnMainForm61" />
+          <button label="DebtorsFIFO" onAction="BI_Tool_Form_F104" image="img_btnForm104" id="btnMainForm104" />
         </group>
         <group id="grpStatistics" label="Statistics" image="img_menuStatistics" autoScale="false">
           <button label="AnovaSingleFactor" onAction="BI_Tool_Form_F004" image="img_btnForm4" id="btnMainForm4" />
@@ -63,6 +64,7 @@
           <button label="Rank_Dense" onAction="BI_Tool_Form_F079" image="img_btnForm79" id="btnMainForm79" />
           <button label="Regression" onAction="BI_Tool_Form_F080" image="img_btnForm80" id="btnMainForm80" />
           <button label="TopN" onAction="BI_Tool_Form_F093" image="img_btnForm93" id="btnMainForm93" />
+          <button label="TopNByCategory" onAction="BI_Tool_Form_F102" image="img_btnForm102" id="btnMainForm102" />
           <button label="TopPercent" onAction="BI_Tool_Form_F094" image="img_btnForm94" id="btnMainForm94" />
           <button label="ZScore" onAction="BI_Tool_Form_F101" image="img_btnForm101" id="btnMainForm101" />
         </group>
@@ -73,6 +75,7 @@
           <button label="PaybackPeriod" onAction="BI_Tool_Form_F072" image="img_btnForm72" id="btnMainForm72" />
           <button label="SLNSchedule" onAction="BI_Tool_Form_F089" image="img_btnForm89" id="btnMainForm89" />
           <button label="WDVSchedule" onAction="BI_Tool_Form_F097" image="img_btnForm97" id="btnMainForm97" />
+          <button label="ProductInterest" onAction="BI_Tool_Form_F103" image="img_btnForm103" id="btnMainForm103" />
         </group>
         <group id="grpArray" label="Array" image="img_menuArray" autoScale="false">
           <button label="ASort" onAction="BI_Tool_Form_F012" image="img_btnForm12" id="btnMainForm12" />
@@ -167,6 +170,7 @@
               <button id="btnForm49" label="FormulaList" onAction="BI_Tool_Form_F049" image="img_btnForm49" />
               <button id="btnForm50" label="Fuzzy" onAction="BI_Tool_Form_F050" image="img_btnForm50" />
               <button id="btnForm61" label="LuhnAlgorithm" onAction="BI_Tool_Form_F061" image="img_btnForm61" />
+              <button id="btnForm104" label="DebtorsFIFO" onAction="BI_Tool_Form_F104" image="img_btnForm104" />
             </menu>
             <menu id="menuStatistics" label="Statistics" image="img_menuStatistics">
               <button id="btnForm4" label="AnovaSingleFactor" onAction="BI_Tool_Form_F004" image="img_btnForm4" />
@@ -185,6 +189,7 @@
               <button id="btnForm79" label="Rank_Dense" onAction="BI_Tool_Form_F079" image="img_btnForm79" />
               <button id="btnForm80" label="Regression" onAction="BI_Tool_Form_F080" image="img_btnForm80" />
               <button id="btnForm93" label="TopN" onAction="BI_Tool_Form_F093" image="img_btnForm93" />
+              <button id="btnForm102" label="TopNByCategory" onAction="BI_Tool_Form_F102" image="img_btnForm102" />
               <button id="btnForm94" label="TopPercent" onAction="BI_Tool_Form_F094" image="img_btnForm94" />
               <button id="btnForm101" label="ZScore" onAction="BI_Tool_Form_F101" image="img_btnForm101" />
             </menu>
@@ -195,6 +200,7 @@
               <button id="btnForm72" label="PaybackPeriod" onAction="BI_Tool_Form_F072" image="img_btnForm72" />
               <button id="btnForm89" label="SLNSchedule" onAction="BI_Tool_Form_F089" image="img_btnForm89" />
               <button id="btnForm97" label="WDVSchedule" onAction="BI_Tool_Form_F097" image="img_btnForm97" />
+              <button id="btnForm103" label="ProductInterest" onAction="BI_Tool_Form_F103" image="img_btnForm103" />
             </menu>
             <menu id="menuArray" label="Array" image="img_menuArray">
               <button id="btnForm12" label="ASort" onAction="BI_Tool_Form_F012" image="img_btnForm12" />

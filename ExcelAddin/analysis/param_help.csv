@@ -1,0 +1,352 @@
+function,arg_no,argument,description,example
+BI_About,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AltmanZScore,1,Data,Seven values in the order listed by Altman Z-Score Variables (create the template first).,$C$2:$C$8
+BI_AltmanZScore,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AltmanZScoreVariables,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AnovaSingleFactor,1,TableData,Numeric table with one group per column.,$A$1:$D$21
+BI_AnovaSingleFactor,2,alpha,"Significance level for the F test, as a decimal.",0.05
+BI_AnovaSingleFactor,3,labels,TRUE if the first row holds group names.,TRUE
+BI_AnovaSingleFactor,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AnovaTwoFactorsWithoutReplication,1,Data,"Numeric matrix: rows are one factor, columns the other.",$A$1:$E$11
+BI_AnovaTwoFactorsWithoutReplication,2,Alpha,"Significance level for the F tests, as a decimal.",0.05
+BI_AnovaTwoFactorsWithoutReplication,3,Labels,TRUE if the first row and first column hold labels.,TRUE
+BI_AnovaTwoFactorsWithoutReplication,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AnsCombeQuartet,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ArrayContains,1,Array1,Table to search in.,$A$2:$D$500
+BI_ArrayContains,2,Array2,One row with the record to look for; same number of columns as Array1.,$F$2:$I$2
+BI_ArrayContains,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ArrayCountif,1,Array,Table to count in.,$A$2:$D$500
+BI_ArrayCountif,2,CriteriaArray,One row with the record to count; same number of columns as Array.,$F$2:$I$2
+BI_ArrayCountif,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ArrayFilter,1,Array,Table to filter.,$A$2:$D$500
+BI_ArrayFilter,2,CriteriaArray,One row with the values to match.,$F$2:$G$2
+BI_ArrayFilter,3,SelectedColumns,"Optional. Column number(s) of Array compared with the criteria: one number, or a range holding the numbers. Blank uses columns 1 onwards, one per criteria column.",2  or  $K$1:$L$1
+BI_ArrayFilter,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ArrayInArray,1,Array1,Table whose rows are kept if they also appear in Array2.,$A$2:$C$500
+BI_ArrayInArray,2,Array2,Lookup table with the same column layout.,$F$2:$H$200
+BI_ArrayInArray,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ArrayMatch,1,LookupValueArray,One row with the record to find.,$F$2:$G$2
+BI_ArrayMatch,2,LookupArray,Table to search; the row number of the first match is returned.,$A$2:$D$500
+BI_ArrayMatch,3,SelectedColumns,"Optional. Column number(s) of LookupArray to compare: one number, or a range holding the numbers.",1  or  $K$1:$L$1
+BI_ArrayMatch,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ASort,1,Array,Table to sort.,$A$2:$D$500
+BI_ASort,2,Order,"1 for ascending, -1 for descending.",-1
+BI_ASort,3,ColumnIndex,Optional. Last column used as sort key. 0 or blank sorts on all columns.,3
+BI_ASort,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_AttributeUnitCount,1,Data,Column of values; each row gets the running count of its value so far.,$B$2:$B$300
+BI_AttributeUnitCount,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BeginsWith,1,FindText,Text the value should start with. A range checks each cell.,INV
+BI_BeginsWith,2,WithinText,Text or cell(s) to test.,$A$2:$A$100
+BI_BeginsWith,3,CaseSensitive,TRUE to match upper/lower case exactly.,FALSE
+BI_BeginsWith,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BeneishMScore,1,LastYear,"Twelve values for the previous year, in Beneish M-Score Variables order.",$B$2:$B$13
+BI_BeneishMScore,2,CurrentYear,Same twelve values for the current year.,$C$2:$C$13
+BI_BeneishMScore,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BeneishMScoreVariables,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_FirstDigit,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_FirstDigit,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_FirstThreeDigits,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_FirstThreeDigits,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_FirstTwoDigits,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_FirstTwoDigits,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_LastTwoDigits,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_LastTwoDigits,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_SecondDigit,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_SecondDigit,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_SecondOrder,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_SecondOrder,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_SummaryTest,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_SummaryTest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BenfordLaw_ThirdDigit,1,BenfordRange,Column of amounts to test (non-zero numbers; at least a few hundred for a meaningful test).,$D$2:$D$5000
+BI_BenfordLaw_ThirdDigit,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BottomN,1,DataRange,Table to rank. Include the header row only if HasHeader is TRUE.,$A$2:$D$500
+BI_BottomN,2,IndexColumn,Column number within DataRange used for ranking.,4
+BI_BottomN,3,N,Number of smallest rows to return.,10
+BI_BottomN,4,HasHeader,TRUE if the first row of the range is a header: it stays on top of the result and is not sorted or counted. FALSE or blank if the range has data rows only.,TRUE
+BI_BottomN,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_BottomPercent,1,Data,Table to rank. Include the header row only if HasHeader is TRUE.,$A$2:$D$500
+BI_BottomPercent,2,IndexColumn,Numeric column number within Data used for ranking and totals.,4
+BI_BottomPercent,3,Percent,"Share of the column total to cover, as a decimal.",0.2  (20%)
+BI_BottomPercent,4,HasHeader,TRUE if the first row of the range is a header: it stays on top of the result and is not sorted or counted. FALSE or blank if the range has data rows only.,TRUE
+BI_BottomPercent,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Consolidate,1,Function,Summary to apply to matching cells.,Sum
+BI_Consolidate,2,DataRange1,"First crosstab, including its row and column headings.",Sheet1!$A$1:$E$20
+BI_Consolidate,3,DataRange2,Optional. Another crosstab with row and column headings.,Sheet2!$A$1:$E$20
+BI_Consolidate,4,DataRange3,Optional. Another crosstab with row and column headings.,Sheet3!$A$1:$E$20
+BI_Consolidate,5,DataRange4,Optional. Another crosstab with row and column headings.,Sheet4!$A$1:$E$20
+BI_Consolidate,6,DataRange5,Optional. Another crosstab with row and column headings.,Sheet5!$A$1:$E$20
+BI_Consolidate,7,DataRange6,Optional. Another crosstab with row and column headings.,Sheet6!$A$1:$E$20
+BI_Consolidate,8,DataRange7,Optional. Another crosstab with row and column headings.,Sheet7!$A$1:$E$20
+BI_Consolidate,9,DataRange8,Optional. Another crosstab with row and column headings.,Sheet8!$A$1:$E$20
+BI_Consolidate,10,DataRange9,Optional. Another crosstab with row and column headings.,Sheet9!$A$1:$E$20
+BI_Consolidate,11,DataRange10,Optional. Another crosstab with row and column headings.,Sheet10!$A$1:$E$20
+BI_Consolidate,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Contains,1,FindText,Text to look for. A range checks each cell.,GST
+BI_Contains,2,WithinText,Text or cell(s) to search.,$A$2:$A$100
+BI_Contains,3,CaseSensitive,TRUE to match upper/lower case exactly.,FALSE
+BI_Contains,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Correlation,1,Data,"Numeric table, one variable per column.",$B$1:$E$61
+BI_Correlation,2,Labels,TRUE if the first row holds variable names.,TRUE
+BI_Correlation,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Covariance,1,Data,"Numeric table, one variable per column.",$B$1:$E$61
+BI_Covariance,2,Labels,TRUE if the first row holds variable names.,TRUE
+BI_Covariance,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_DateDif,1,StartDate,"Earlier date, typed or a cell.",01-04-2024  or  $B$2
+BI_DateDif,2,EndDate,"Later date, typed or a cell.",31-03-2025  or  $C$2
+BI_DateDif,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_DebtorsFIFO,1,Dates,Transaction dates of the debtor ledger (any order; processed oldest first).,$A$2:$A$500
+BI_DebtorsFIFO,2,Refs,Bill or voucher number of each entry.,$B$2:$B$500
+BI_DebtorsFIFO,3,Debits,Bill amounts (positive); blank for receipts.,$C$2:$C$500
+BI_DebtorsFIFO,4,Credits,Receipts and credit notes (positive); blank for bills.,$D$2:$D$500
+BI_DebtorsFIFO,5,AsOnDate,Optional. Date for ageing open bills. Blank uses the last transaction date.,31-03-2025
+BI_DebtorsFIFO,6,OnlyUnsettled,Optional. TRUE to list only bills with a balance.,FALSE
+BI_DebtorsFIFO,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Describe,1,Range,Numeric values to summarise.,$D$2:$D$500
+BI_Describe,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_DiscountedPayback,1,CashFlows,Column with the initial outflow (negative) followed by yearly inflows.,$B$2:$B$8
+BI_DiscountedPayback,2,DiscountRate,"Discount rate per period, as a decimal.",0.1  (10%)
+BI_DiscountedPayback,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_EMISchedule,1,Principal,Loan amount.,500000
+BI_EMISchedule,2,Period,Number of instalments.,60
+BI_EMISchedule,3,InterestRate,"Interest rate per instalment period, as a decimal (annual rate / 12 for monthly EMI).",0.0075  (9% p.a. / 12)
+BI_EMISchedule,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_EndsWith,1,FindText,Text the value should end with. A range checks each cell.,LTD
+BI_EndsWith,2,WithinText,Text or cell(s) to test.,$A$2:$A$100
+BI_EndsWith,3,CaseSensitive,TRUE to match upper/lower case exactly.,FALSE
+BI_EndsWith,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ExactArray,1,Array1,First range.,$A$2:$C$50
+BI_ExactArray,2,Array2,Second range of the same size.,Sheet2!$A$2:$C$50
+BI_ExactArray,3,CaseSensitive,TRUE to treat upper and lower case as different.,FALSE
+BI_ExactArray,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ExponentialSmoothing,1,Data,Column of values in time order.,$B$2:$B$37
+BI_ExponentialSmoothing,2,DampingFactor,Damping factor between 0 and 1 (Excel ToolPak convention). Blank uses 0.3.,0.3
+BI_ExponentialSmoothing,3,Labels,TRUE if the first cell is a heading.,FALSE
+BI_ExponentialSmoothing,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ExtractNumbers,1,Text,Text or cell(s) to pull the digits from.,$A$2:$A$100
+BI_ExtractNumbers,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ExtractText,1,Text,Text or cell(s) to pull the letters from.,$A$2:$A$100
+BI_ExtractText,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FDRSchedule,1,DepositAmount,Fixed deposit principal.,100000
+BI_FDRSchedule,2,InterestRate,"Annual interest rate, as a decimal.",0.07  (7% p.a.)
+BI_FDRSchedule,3,Stdate,Deposit start date.,01-04-2025
+BI_FDRSchedule,4,Enddate,Maturity date.,31-03-2027
+BI_FDRSchedule,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FillDown,1,Data,Range with blanks to fill from the nearest value above.,$A$2:$C$500
+BI_FillDown,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FinancialYear,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_FinancialYear,2,YearEndMonth,Month number in which the year ends. 3 = March (Indian FY).,3
+BI_FinancialYear,3,Format,"Blank = 2024-2025, 1 = 24-25, 2 = 2024-25.",2
+BI_FinancialYear,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FinancialYearEnd,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_FinancialYearEnd,2,YearEndMonth,Month number in which the year ends. 3 = March (Indian FY).,3
+BI_FinancialYearEnd,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FinancialYearStart,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_FinancialYearStart,2,YearEndMonth,Month number in which the year ends. 3 = March (Indian FY).,3
+BI_FinancialYearStart,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FindDuplicates,1,List,"Column of values to check, such as invoice numbers.",$B$2:$B$5000
+BI_FindDuplicates,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FindMissingNumbers,1,List,"Column of whole numbers, such as voucher or cheque numbers.",$B$2:$B$5000
+BI_FindMissingNumbers,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FindOneOf,1,Text,Text or cell(s) to search.,$A$2:$A$100
+BI_FindOneOf,2,Pattern,Characters to look for; any one of them counts.,@#$
+BI_FindOneOf,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FindUnique,1,List,Column of values; returns those occurring exactly once.,$B$2:$B$5000
+BI_FindUnique,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_FormulaList,1,reference,Range to scan for formulas.,$A$1:$Z$500
+BI_FormulaList,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Fuzzy,1,Text1,First text or cell(s) to compare.,$A$2:$A$100
+BI_Fuzzy,2,Text2,Second text or cell(s); result is the edit distance (0 = identical).,$B$2:$B$100
+BI_Fuzzy,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_GEL1Test,1,AnalyzeData,"Primary column, such as vendor names.",$A$2:$A$5000
+BI_GEL1Test,2,RelatedData,"Related column, such as bank account numbers.",$B$2:$B$5000
+BI_GEL1Test,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_GEL2Test,1,AnalyzeData,"Primary column, such as vendor names.",$A$2:$A$5000
+BI_GEL2Test,2,RelatedData,"Related column, such as bank account numbers.",$B$2:$B$5000
+BI_GEL2Test,3,DataItem,"The primary item to analyse, typed or a cell.",Vendor A  or  $F$2
+BI_GEL2Test,4,Total,Optional. Amount column to total for each related item.,$C$2:$C$5000
+BI_GEL2Test,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_GenerateRandom,1,Seed,Whole number; the same seed gives the same numbers again.,12345
+BI_GenerateRandom,2,Size,How many numbers to generate.,50
+BI_GenerateRandom,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_GenerateRandomBetween,1,Seed,Whole number; the same seed gives the same numbers again.,12345
+BI_GenerateRandomBetween,2,Size,How many numbers to generate.,50
+BI_GenerateRandomBetween,3,Bottom,Smallest allowed value.,1
+BI_GenerateRandomBetween,4,Top,Largest allowed value.,5000
+BI_GenerateRandomBetween,5,Integer,TRUE for whole numbers only.,TRUE
+BI_GenerateRandomBetween,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Histogram,1,Range,Numeric values to bin.,$D$2:$D$500
+BI_Histogram,2,BinStart,Optional. Lower edge of the first bin. Blank uses the minimum.,0
+BI_Histogram,3,BinIncrement,Optional. Width of each bin.,10000
+BI_Histogram,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_IndianNum2Word,1,Number,"Amount or cell(s) to write in Indian words (lakh, crore).",1525000  or  $B$2
+BI_IndianNum2Word,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Insert,1,Text,Original text or cell(s).,$A$2:$A$100
+BI_Insert,2,Position,Character position where the new text goes (1 = start).,3
+BI_Insert,3,InsertText,Text to insert.,-
+BI_Insert,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_IsCharAtoZ,1,Character,Single character or cell(s) to test.,$A$2:$A$100
+BI_IsCharAtoZ,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_IsLeap,1,Date,Date or cell(s). Blank uses today.,29-02-2024  or  $A$2
+BI_IsLeap,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_IsValidPAN,1,PAN,"PAN or cell(s) to validate (10 characters: 5 letters, 4 digits, 1 letter).",$A$2:$A$500
+BI_IsValidPAN,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_LuhnAlgorithm,1,CCNo,Card number or cell(s); digits only.,$A$2:$A$100
+BI_LuhnAlgorithm,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MonthlyCalendar,1,Month,Month number 1-12. Blank uses this month.,4
+BI_MonthlyCalendar,2,Year,Four-digit year. Blank uses this year.,2025
+BI_MonthlyCalendar,3,Format,"Day-name format: DDD = Mon, DDDD = Monday.",DDD
+BI_MonthlyCalendar,4,Vertical,TRUE to list days down the rows.,FALSE
+BI_MonthlyCalendar,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MovingAverage,1,Data,Column of values in time order.,$B$2:$B$37
+BI_MovingAverage,2,Interval,Number of periods in each average. Blank uses 3.,3
+BI_MovingAverage,3,Labels,TRUE if the first cell is a heading.,FALSE
+BI_MovingAverage,4,StandardError,TRUE to add a standard error column.,FALSE
+BI_MovingAverage,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MUS_Evaluate_OverStatement,1,Data,Book values of the whole population.,$C$2:$C$5000
+BI_MUS_Evaluate_OverStatement,2,Sample,Book values of the sampled items.,$H$2:$H$60
+BI_MUS_Evaluate_OverStatement,3,Audited,"Audited values of the same sampled items, in the same order.",$I$2:$I$60
+BI_MUS_Evaluate_OverStatement,4,Tolerable,"Tolerable misstatement rate, as a decimal.",0.05
+BI_MUS_Evaluate_OverStatement,5,Expected,"Expected misstatement rate, as a decimal.",0.01
+BI_MUS_Evaluate_OverStatement,6,Risk,"Risk of incorrect acceptance, as a decimal.",0.05
+BI_MUS_Evaluate_OverStatement,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MUS_Evaluate_UnderStatement,1,Data,Book values of the whole population.,$C$2:$C$5000
+BI_MUS_Evaluate_UnderStatement,2,Sample,Book values of the sampled items.,$H$2:$H$60
+BI_MUS_Evaluate_UnderStatement,3,Audited,"Audited values of the same sampled items, in the same order.",$I$2:$I$60
+BI_MUS_Evaluate_UnderStatement,4,Tolerable,"Tolerable misstatement rate, as a decimal.",0.05
+BI_MUS_Evaluate_UnderStatement,5,Expected,"Expected misstatement rate, as a decimal.",0.01
+BI_MUS_Evaluate_UnderStatement,6,Risk,"Risk of incorrect acceptance, as a decimal.",0.05
+BI_MUS_Evaluate_UnderStatement,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MUS_ExtractSample,1,Data,"Book values of the population, in the order they should be sampled.",$C$2:$C$5000
+BI_MUS_ExtractSample,2,Tolerable,"Tolerable misstatement rate, as a decimal.",0.05
+BI_MUS_ExtractSample,3,Expected,"Expected misstatement rate, as a decimal.",0.01
+BI_MUS_ExtractSample,4,Risk,"Risk of incorrect acceptance, as a decimal.",0.05
+BI_MUS_ExtractSample,5,OnlySamples,TRUE to return only the selected rows.,TRUE
+BI_MUS_ExtractSample,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_MUS_SampleSize,1,Tolerable,"Tolerable misstatement rate, as a decimal.",0.05
+BI_MUS_SampleSize,2,Expected,"Expected misstatement rate, as a decimal.",0.01
+BI_MUS_SampleSize,3,Risk,"Risk of incorrect acceptance, as a decimal.",0.05
+BI_MUS_SampleSize,4,Start,Optional. Sample size to start searching from. Blank uses 1.,1
+BI_MUS_SampleSize,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_NetworkDays_Indian,1,startdate,"First date, typed or cell(s). Sundays and 2nd/4th Saturdays are non-working.",01-04-2025  or  $A$2:$A$50
+BI_NetworkDays_Indian,2,enddate,"Last date, typed or cell(s).",30-04-2025  or  $B$2:$B$50
+BI_NetworkDays_Indian,3,holidays,Optional. Range of holiday dates to exclude.,Holidays!$A$2:$A$30
+BI_NetworkDays_Indian,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Num2Word,1,Number,"Amount or cell(s) to write in words (million, billion).",1525000  or  $B$2
+BI_Num2Word,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_OhlsonsOScore,1,Data,Nine values in the order listed by Ohlson O-Score Variables (create the template first).,$C$2:$C$10
+BI_OhlsonsOScore,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_OhlsonsOScoreVariables,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_PaybackPeriod,1,CashFlows,Column with the initial outflow (negative) followed by yearly inflows.,$B$2:$B$8
+BI_PaybackPeriod,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_PiotroskiFScore,1,LastYearData,"Ten values for the previous year, in Piotroski F-Score Variables order.",$B$2:$B$11
+BI_PiotroskiFScore,2,CurrentYearData,Same ten values for the current year.,$C$2:$C$11
+BI_PiotroskiFScore,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_PiotroskiFScoreVariables,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Pivot,1,Data,Data rows only (no header row).,$A$2:$E$5000
+BI_Pivot,2,Value,Column number of the amounts to summarise.,5
+BI_Pivot,3,Row,Column number whose values become pivot rows.,2
+BI_Pivot,4,Col,Column number whose values become pivot columns.,3
+BI_Pivot,5,Function,Summary to apply.,Sum
+BI_Pivot,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ProductInterest,1,Dates,"Dates on which the balance changed, oldest first.",$A$2:$A$120
+BI_ProductInterest,2,Balances,Closing balance on each date. Each balance counts until the day before the next date.,$B$2:$B$120
+BI_ProductInterest,3,PeriodEnd,Last day of the interest period; the last balance counts up to this day inclusive.,30-09-2025  or  $E$1
+BI_ProductInterest,4,AnnualRate,"Annual interest rate, as a decimal.",0.035  (3.5% p.a.)
+BI_ProductInterest,5,DayBasis,Optional. Days in the year used to convert products to interest. Blank uses 365.,365
+BI_ProductInterest,6,IgnoreNegative,Optional. TRUE or blank ignores negative balances (zero product); FALSE keeps the sign so negative balances reduce the total.,TRUE
+BI_ProductInterest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Quarter,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_Quarter,2,YearEndMonth,"Month number in which the year ends. 3 = March, so April-June is Q1.",3
+BI_Quarter,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_QuarterEnd,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_QuarterEnd,2,YearEndMonth,Month number in which the year ends. 3 = March (Indian FY).,3
+BI_QuarterEnd,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_QuarterStart,1,Date,Date or cell(s). Blank uses today.,$A$2:$A$100
+BI_QuarterStart,2,YearEndMonth,Month number in which the year ends. 3 = March (Indian FY).,3
+BI_QuarterStart,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Rank_Dense,1,Number,"Value to rank, typed or a cell.",$D$2
+BI_Rank_Dense,2,Ref,All values to rank against.,$D$2:$D$500
+BI_Rank_Dense,3,Order,0 or blank ranks the largest as 1; any other number ranks the smallest as 1.,0
+BI_Rank_Dense,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Regression,1,KnownYs,Dependent values (one column).,$B$2:$B$61
+BI_Regression,2,KnownXs,"Independent values (one or more columns, same rows).",$C$2:$E$61
+BI_Regression,3,Labels,TRUE if the first row holds names.,FALSE
+BI_Regression,4,Confidence,"Confidence level for intervals, as a decimal.",0.95
+BI_Regression,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_RelativeSizeFactor,1,categories,"Column of category data, such as CustomerID or VendorID.",$A$2:$A$5000
+BI_RelativeSizeFactor,2,rowvalue,"Column of numeric values, such as Sales or Amount.",$D$2:$D$5000
+BI_RelativeSizeFactor,3,first,Largest rank used as numerator; usually 1 and must be >= 1.,1
+BI_RelativeSizeFactor,4,second,Rank used as denominator; usually 2 (second largest). Enter 0 to compare the largest with the last (smallest) value.,2  or  0
+BI_RelativeSizeFactor,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ReverseText,1,Text,Text or cell(s) to reverse.,$A$2:$A$100
+BI_ReverseText,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_RoundNumbersTest,1,Data,Table to test.,$A$2:$D$5000
+BI_RoundNumbersTest,2,ColumnIndex,Column number of the amounts within Data.,4
+BI_RoundNumbersTest,3,Digits,"Number of trailing zeros that make an amount 'round'. 3 flags multiples of 1,000.",3
+BI_RoundNumbersTest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_RowOccurence,1,Data,Table to check.,$A$2:$D$5000
+BI_RowOccurence,2,SelectedColumns,"Optional. Column number(s) to compare: one number, or a range holding the numbers. Blank uses all columns.",2  or  $K$1:$L$1
+BI_RowOccurence,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_RunningTotal,1,Data,Column of amounts.,$D$2:$D$500
+BI_RunningTotal,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_RupeeSymbol,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_SameSameDifferentTest,1,Data,Table to test.,$A$2:$E$5000
+BI_SameSameDifferentTest,2,TestColumns,"Column number(s) that should be the same: one number, or a range holding the numbers.",$K$1:$L$1  (holding 1 and 3)
+BI_SameSameDifferentTest,3,DifferentColumn,Column number expected to differ within the same group.,5
+BI_SameSameDifferentTest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_SameSameSameTest,1,Data,Table to test.,$A$2:$E$5000
+BI_SameSameSameTest,2,TestColumns,"Column number(s) to compare: one number, or a range holding the numbers.","$K$1:$M$1  (holding 1, 3 and 4)"
+BI_SameSameSameTest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_SLNSchedule,1,cost,Cost of the asset.,250000
+BI_SLNSchedule,2,life,Useful life in years.,5
+BI_SLNSchedule,3,scrap,Residual value at the end of life.,12500
+BI_SLNSchedule,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_SubsetNumberDuplicationTest,1,CategoryData,"Group column, such as vendor or branch.",$A$2:$A$5000
+BI_SubsetNumberDuplicationTest,2,SubsetData,Amount column to test for repeated numbers within each group.,$D$2:$D$5000
+BI_SubsetNumberDuplicationTest,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Summary,1,Data,Data rows only (no header row).,$A$2:$E$5000
+BI_Summary,2,ValueColumn,Column number of the amounts.,5
+BI_Summary,3,SummaryColumn,Column number to group by.,2
+BI_Summary,4,Function,Summary to apply.,Sum
+BI_Summary,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_TextSplitByPositions,1,Text,Text or a cell to split.,$A$2
+BI_TextSplitByPositions,2,Positions,Range of character positions to cut at; each piece ends just before the next position.,"$C$1:$E$1  (holding 6, 11, 16)"
+BI_TextSplitByPositions,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_TopN,1,DataRange,Table to rank. Include the header row only if HasHeader is TRUE.,$A$2:$D$500
+BI_TopN,2,IndexColumn,Column number within DataRange used for ranking.,4
+BI_TopN,3,N,Number of largest rows to return.,10
+BI_TopN,4,HasHeader,TRUE if the first row of the range is a header: it stays on top of the result and is not sorted or counted. FALSE or blank if the range has data rows only.,TRUE
+BI_TopN,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_TopNByCategory,1,Data,Table to rank. Include the header row only if HasHeader is TRUE.,$A$2:$E$5000
+BI_TopNByCategory,2,ValueColumn,Column number of the amounts used for ranking.,5
+BI_TopNByCategory,3,CategoryColumn,"Column number of the category, such as vendor or branch.",2
+BI_TopNByCategory,4,N,Rows to return per category; rows tied with the Nth value are also returned.,3
+BI_TopNByCategory,5,HasHeader,TRUE if the first row of the range is a header: it stays on top of the result and is not sorted or counted. FALSE or blank if the range has data rows only.,TRUE
+BI_TopNByCategory,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_TopPercent,1,Data,Table to rank. Include the header row only if HasHeader is TRUE.,$A$2:$D$500
+BI_TopPercent,2,IndexColumn,Numeric column number within Data used for ranking and totals.,4
+BI_TopPercent,3,Percent,"Share of the column total to cover, as a decimal.",0.8  (80%)
+BI_TopPercent,4,HasHeader,TRUE if the first row of the range is a header: it stays on top of the result and is not sorted or counted. FALSE or blank if the range has data rows only.,TRUE
+BI_TopPercent,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_Unpivot,1,UnpivotData,"Crosstab columns to unpivot, including the header row.",$C$1:$H$100
+BI_Unpivot,2,RemainingData,"Optional. Identifier columns kept on each row, including the header row.",$A$1:$B$100
+BI_Unpivot,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_UnpivotExceptFirst,1,Data,Crosstab including the header row; the first column is kept as identifier.,$A$1:$H$100
+BI_UnpivotExceptFirst,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_WDVSchedule,1,cost,Cost of the asset.,250000
+BI_WDVSchedule,2,life,Useful life in years.,5
+BI_WDVSchedule,3,scrap,Residual value at the end of life.,12500
+BI_WDVSchedule,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_WordCount,1,Text,Text or cell(s) to count words in.,$A$2:$A$100
+BI_WordCount,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_WorkDay_Indian,1,StartDate,"Start date, typed or cell(s). Sundays and 2nd/4th Saturdays are non-working.",01-04-2025  or  $A$2:$A$50
+BI_WorkDay_Indian,2,Days,Number of working days to count forward.,15
+BI_WorkDay_Indian,3,Holidays,Optional. Range of holiday dates to exclude.,Holidays!$A$2:$A$30
+BI_WorkDay_Indian,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_YearlyCalendar,1,Year,Four-digit year. Blank uses this year.,2025
+BI_YearlyCalendar,2,Format,"Month-name format: MMM = Apr, MMMM = April.",MMM
+BI_YearlyCalendar,3,Vertical,TRUE to list months down the rows.,FALSE
+BI_YearlyCalendar,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2
+BI_ZScore,1,Data,Numeric values.,$D$2:$D$500
+BI_ZScore,2,Population,"TRUE to use population standard deviation, FALSE for sample.",FALSE
+BI_ZScore,out,Output,Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.,$H$2

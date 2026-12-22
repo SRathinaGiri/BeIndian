@@ -9,8 +9,8 @@ Be Indian brings many Computer Aided Audit Tool (CAAT) features — the kind you
 
 | | **LAMBDA Template** | **Excel Add-in** |
 |---|---|---|
-| **File** | [`BeIndian2.0.xltx`](BeIndian2.0.xltx) | [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam) |
-| **Version** | 2.0 (25 October 2023) | 1.0.0 (11 August 2026) |
+| **File** | [`BeIndian2.0.xltx`](BeIndian2.0.xltx) | [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.1.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.1.0.xlam) |
+| **Version** | 2.0 (25 October 2023) | 1.1.0 (20 October 2026) |
 | **Built with** | `LAMBDA`, `LET` and dynamic arrays; no macros | VBA user-defined functions plus a **BeIndian** ribbon tab with input forms |
 | **Excel needed** | Microsoft 365 or Excel 2024 (Excel 2021 and earlier lack `LAMBDA`/`VSTACK`) | Excel 2019, 2021 or Microsoft 365, **on Windows** |
 | **Best for** | Formula-first users on Microsoft 365, including Excel for Mac/web | Users on older Excel, or who prefer ribbon buttons and forms to typing formulas |
@@ -44,6 +44,7 @@ BeIndian/
 ├── ExcelAddin/               # VBA Excel Add-in edition (merged from the former BeIndian-ExcelAddin repo)
 │   ├── dist/                 # Ready-to-install .xlam, source .xlsm and help workbook
 │   ├── src/                  # Exported VBA modules, UserForms and ribbon XML/icons
+│   ├── tools/                # Release build script and automated tests
 │   ├── output/pdf/           # Installation guide (PDF)
 │   ├── ScreenShots/          # Ribbon and form screenshots
 │   ├── BeIndian_Help.xlsx    # Help workbook with a worked example for every function
@@ -61,7 +62,7 @@ BeIndian/
 
 ## Getting started: Excel Add-in (Excel 2019 and later, Windows)
 
-1. Download [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.0.0.xlam).
+1. Download [`ExcelAddin/dist/BeIndian_Excel_Addin_v1.1.0.xlam`](ExcelAddin/dist/BeIndian_Excel_Addin_v1.1.0.xlam).
 2. **Unblock it first:** right-click the file → **Properties** → tick **Unblock** → **OK**. Windows blocks macros in downloaded files otherwise.
 3. In Excel: **File → Options → Add-ins** → *Manage:* **Excel Add-ins** → **Go…** → **Browse…** → select the `.xlam` → make sure it is ticked → **OK**.
 4. A **BeIndian** tab appears on the ribbon.

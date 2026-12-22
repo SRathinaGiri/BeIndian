@@ -788,17 +788,13 @@ End Function
 
 '/**
 ' * Description: Returns top N rows sorted by a selected column.
-' * Parameters: SourceRange - Source table/range; IndexColumn - Sort column; N - Number of rows.
-' * Returns: Sorted top rows.
+' * Parameters: SourceRange - Source table/range; IndexColumn - Sort column; N - Number of rows;
+' *             HasHeader - Optional TRUE when row 1 is a header (kept on top, not ranked).
+' * Returns: Sorted top rows, preceded by the header row when HasHeader is TRUE.
 ' */
-Public Function BI_TopN(ByVal SourceRange As Variant, Optional ByVal IndexColumn As Long = 1, Optional ByVal N As Long = 1) As Variant
+Public Function BI_TopN(ByVal SourceRange As Variant, Optional ByVal IndexColumn As Long = 1, Optional ByVal N As Long = 1, Optional ByVal HasHeader As Boolean = False) As Variant
     On Error GoTo ErrHandler
-    Dim data As Variant
-
-    data = BI_SourceTo2D(SourceRange)
-    BI_Sort2DByColumn data, IndexColumn, True
-    If N > UBound(data, 1) Then N = UBound(data, 1)
-    BI_TopN = BI_CopyFirstRows(data, N)
+    BI_TopN = BI_RankedRows(SourceRange, IndexColumn, N, HasHeader, True)
     Exit Function
 ErrHandler:
     BI_TopN = CVErr(xlErrValue)
@@ -806,17 +802,13 @@ End Function
 
 '/**
 ' * Description: Returns bottom N rows sorted by a selected column.
-' * Parameters: SourceRange - Source table/range; IndexColumn - Sort column; N - Number of rows.
-' * Returns: Sorted bottom rows.
+' * Parameters: SourceRange - Source table/range; IndexColumn - Sort column; N - Number of rows;
+' *             HasHeader - Optional TRUE when row 1 is a header (kept on top, not ranked).
+' * Returns: Sorted bottom rows, preceded by the header row when HasHeader is TRUE.
 ' */
-Public Function BI_BottomN(ByVal SourceRange As Variant, Optional ByVal IndexColumn As Long = 1, Optional ByVal N As Long = 1) As Variant
+Public Function BI_BottomN(ByVal SourceRange As Variant, Optional ByVal IndexColumn As Long = 1, Optional ByVal N As Long = 1, Optional ByVal HasHeader As Boolean = False) As Variant
     On Error GoTo ErrHandler
-    Dim data As Variant
-
-    data = BI_SourceTo2D(SourceRange)
-    BI_Sort2DByColumn data, IndexColumn, False
-    If N > UBound(data, 1) Then N = UBound(data, 1)
-    BI_BottomN = BI_CopyFirstRows(data, N)
+    BI_BottomN = BI_RankedRows(SourceRange, IndexColumn, N, HasHeader, False)
     Exit Function
 ErrHandler:
     BI_BottomN = CVErr(xlErrValue)
@@ -824,27 +816,13 @@ End Function
 
 '/**
 ' * Description: Returns top rows that together account for a target cumulative percentage.
-' * Parameters: SourceRange - Source table/range; IndexColumn - Numeric column; Percent - Target percentage as decimal.
-' * Returns: Sorted rows up to the cumulative threshold.
+' * Parameters: SourceRange - Source table/range; IndexColumn - Numeric column; Percent - Target percentage as decimal;
+' *             HasHeader - Optional TRUE when row 1 is a header (kept on top, excluded from totals).
+' * Returns: Sorted rows up to the cumulative threshold, preceded by the header row when HasHeader is TRUE.
 ' */
-Public Function BI_TopPercent(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal Percent As Double) As Variant
+Public Function BI_TopPercent(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal Percent As Double, Optional ByVal HasHeader As Boolean = False) As Variant
     On Error GoTo ErrHandler
-    Dim data2D As Variant
-    Dim totalValue As Double, running As Double, rowsNeeded As Long, r As Long
-
-    data2D = BI_SourceTo2D(SourceRange)
-    BI_Sort2DByColumn data2D, IndexColumn, True
-    For r = 1 To UBound(data2D, 1)
-        totalValue = totalValue + CDbl(data2D(r, IndexColumn))
-    Next r
-
-    For r = 1 To UBound(data2D, 1)
-        running = running + CDbl(data2D(r, IndexColumn))
-        rowsNeeded = rowsNeeded + 1
-        If running >= totalValue * Percent Then Exit For
-    Next r
-
-    BI_TopPercent = BI_CopyFirstRows(data2D, rowsNeeded)
+    BI_TopPercent = BI_PercentRows(SourceRange, IndexColumn, Percent, HasHeader, True)
     Exit Function
 ErrHandler:
     BI_TopPercent = CVErr(xlErrValue)
@@ -852,30 +830,50 @@ End Function
 
 '/**
 ' * Description: Returns bottom rows that together account for a target cumulative percentage.
-' * Parameters: SourceRange - Source table/range; IndexColumn - Numeric column; Percent - Target percentage as decimal.
-' * Returns: Sorted rows up to the cumulative threshold.
+' * Parameters: SourceRange - Source table/range; IndexColumn - Numeric column; Percent - Target percentage as decimal;
+' *             HasHeader - Optional TRUE when row 1 is a header (kept on top, excluded from totals).
+' * Returns: Sorted rows up to the cumulative threshold, preceded by the header row when HasHeader is TRUE.
 ' */
-Public Function BI_BottomPercent(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal Percent As Double) As Variant
+Public Function BI_BottomPercent(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal Percent As Double, Optional ByVal HasHeader As Boolean = False) As Variant
     On Error GoTo ErrHandler
+    BI_BottomPercent = BI_PercentRows(SourceRange, IndexColumn, Percent, HasHeader, False)
+    Exit Function
+ErrHandler:
+    BI_BottomPercent = CVErr(xlErrValue)
+End Function
+
+' Shared by Top/Bottom N. The LAMBDA originals had no header handling; HasHeader is an add-in extension
+' so a header row is no longer ranked as a data row (text sorts above numbers when descending).
+Private Function BI_RankedRows(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal N As Long, ByVal HasHeader As Boolean, ByVal descending As Boolean) As Variant
+    Dim data As Variant, firstRow As Long
+
+    data = BI_SourceTo2D(SourceRange)
+    firstRow = IIf(HasHeader, 2, 1)
+    If UBound(data, 1) < firstRow Then Err.Raise vbObjectError + 540, "BI_RankedRows", "No data rows below the header."
+    BI_Sort2DRowsByColumnFrom data, firstRow, IndexColumn, descending
+    If N > UBound(data, 1) - firstRow + 1 Then N = UBound(data, 1) - firstRow + 1
+    BI_RankedRows = BI_CopyFirstRows(data, N + firstRow - 1)
+End Function
+
+Private Function BI_PercentRows(ByVal SourceRange As Variant, ByVal IndexColumn As Long, ByVal Percent As Double, ByVal HasHeader As Boolean, ByVal descending As Boolean) As Variant
     Dim data2D As Variant
-    Dim totalValue As Double, running As Double, rowsNeeded As Long, r As Long
+    Dim totalValue As Double, running As Double, rowsNeeded As Long, r As Long, firstRow As Long
 
     data2D = BI_SourceTo2D(SourceRange)
-    BI_Sort2DByColumn data2D, IndexColumn, False
-    For r = 1 To UBound(data2D, 1)
+    firstRow = IIf(HasHeader, 2, 1)
+    If UBound(data2D, 1) < firstRow Then Err.Raise vbObjectError + 541, "BI_PercentRows", "No data rows below the header."
+    BI_Sort2DRowsByColumnFrom data2D, firstRow, IndexColumn, descending
+    For r = firstRow To UBound(data2D, 1)
         totalValue = totalValue + CDbl(data2D(r, IndexColumn))
     Next r
 
-    For r = 1 To UBound(data2D, 1)
+    For r = firstRow To UBound(data2D, 1)
         running = running + CDbl(data2D(r, IndexColumn))
         rowsNeeded = rowsNeeded + 1
         If running >= totalValue * Percent Then Exit For
     Next r
 
-    BI_BottomPercent = BI_CopyFirstRows(data2D, rowsNeeded)
-    Exit Function
-ErrHandler:
-    BI_BottomPercent = CVErr(xlErrValue)
+    BI_PercentRows = BI_CopyFirstRows(data2D, rowsNeeded + firstRow - 1)
 End Function
 
 '/**
@@ -920,7 +918,7 @@ End Function
 
 '/**
 ' * Description: Returns Relative Size Factor by category.
-' * Parameters: Categories - Grouping values; RowValue - Numeric values; First - Largest rank; Second - Second rank.
+' * Parameters: Categories - Grouping values; RowValue - Numeric values; First - Largest rank; Second - Second rank (0 = last/smallest value).
 ' * Returns: Four-column table sorted by relative size factor descending.
 ' */
 Public Function BI_RelativeSizeFactor(ByVal Categories As Variant, ByVal RowValue As Variant, Optional ByVal First As Long = 1, Optional ByVal Second As Long = 2) As Variant
@@ -959,7 +957,7 @@ Public Function BI_RelativeSizeFactor(ByVal Categories As Variant, ByVal RowValu
     ReDim result(1 To orderList.Count + 1, 1 To 4)
     result(1, 1) = "Category"
     result(1, 2) = "First Value"
-    result(1, 3) = "Second Value"
+    result(1, 3) = IIf(Second = 0, "Last Value", "Second Value")
     result(1, 4) = "Relative Size Factor"
 
     For i = 1 To orderList.Count
@@ -979,8 +977,16 @@ Public Function BI_RelativeSizeFactor(ByVal Categories As Variant, ByVal RowValu
             Next k
         Next j
 
-        firstValue = IIf(rowCount >= First, values(First), 0)
-        secondValue = IIf(rowCount >= Second, values(Second), 0)
+        ' If/Else, not IIf: IIf evaluates both branches, so values(Second) failed for small categories.
+        If First >= 1 And rowCount >= First Then firstValue = values(First) Else firstValue = 0
+        If Second = 0 Then
+            ' Second = 0 compares with the last (smallest) value; single-item categories give 0.
+            If rowCount >= 2 Then secondValue = values(rowCount) Else secondValue = 0
+        ElseIf Second >= 1 And rowCount >= Second Then
+            secondValue = values(Second)
+        Else
+            secondValue = 0
+        End If
         result(i + 1, 1) = labels(key)
         result(i + 1, 2) = firstValue
         result(i + 1, 3) = secondValue

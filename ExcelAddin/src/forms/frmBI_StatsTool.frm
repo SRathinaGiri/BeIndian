@@ -20,8 +20,8 @@ Private Sub UserForm_Initialize()
     If Len(Me.Tag) = 0 Then Me.Tag = "Describe"
     Me.txtTool.Text = Me.Tag
     Me.txtTool.Locked = True
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
-    If TypeName(Selection) = "Range" Then Me.txtCashFlows.Text = Selection.Address(External:=True)
+    Me.txtOutput.Text = ActiveCell.Address
+    If TypeName(Selection) = "Range" Then Me.txtCashFlows.Text = Selection.Address
     ConfigureTool
 End Sub
 
@@ -35,7 +35,7 @@ Private Sub ConfigureTool()
     Me.lblLife.Caption = "Option 1"
     Me.lblScrap.Caption = "Option 2"
 
-    Me.lblCashFlows.Visible = True: Me.txtCashFlows.Visible = True: Me.cmdPickCashFlows.Visible = True
+    Me.lblCashFlows.Visible = True: Me.txtCashFlows.Visible = True
     Me.lblRate.Visible = False: Me.txtRate.Visible = False
     Me.lblCost.Visible = False: Me.txtCost.Visible = False
     Me.lblLife.Visible = False: Me.txtLife.Visible = False
@@ -101,20 +101,12 @@ Private Sub ConfigureTool()
             If Len(Me.txtRate.Text) = 0 Then Me.txtRate.Text = "0.05"
             If Len(Me.txtLife.Text) = 0 Then Me.txtLife.Text = "TRUE"
         Case "ANSCOMBEQUARTET"
-            Me.lblCashFlows.Visible = False: Me.txtCashFlows.Visible = False: Me.cmdPickCashFlows.Visible = False
+            Me.lblCashFlows.Visible = False: Me.txtCashFlows.Visible = False
             Me.lblRate.Visible = False: Me.txtRate.Visible = False
             Me.lblCost.Visible = False: Me.txtCost.Visible = False
             Me.lblLife.Visible = False: Me.txtLife.Visible = False
             Me.lblScrap.Visible = False: Me.txtScrap.Visible = False
     End Select
-End Sub
-
-Private Sub cmdPickCashFlows_Click()
-    PickRangeInto Me.txtCashFlows, "Select source range"
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    PickRangeInto Me.txtOutput, "Select output top-left cell"
 End Sub
 
 Private Sub txtTool_Change()
@@ -130,19 +122,6 @@ Private Function ParseBooleanText(ByVal textValue As String, Optional ByVal defa
         ParseBooleanText = (normalized = "TRUE" Or normalized = "YES" Or normalized = "Y" Or normalized = "1")
     End If
 End Function
-
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, "BeIndian Statistics Tool", Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
-End Sub
 
 Private Sub cmdCancel_Click()
     Unload Me

@@ -33,20 +33,7 @@ Private Sub UserForm_Initialize()
         .ListIndex = 0
     End With
     If TypeName(Selection) = "Range" Then Me.txtText.Text = Selection.Cells(1, 1).Text
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox("Select output cell", "BeIndian Text Tool", Type:=8)
-    If Not picked Is Nothing Then Me.txtOutput.Text = picked.Cells(1, 1).Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
+    Me.txtOutput.Text = ActiveCell.Address
 End Sub
 
 Private Sub cmdCancel_Click()

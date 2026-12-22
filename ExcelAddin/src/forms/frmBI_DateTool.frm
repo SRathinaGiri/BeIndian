@@ -20,7 +20,7 @@ Private Sub UserForm_Initialize()
     If Len(Me.Tag) = 0 Then Me.Tag = "WorkDay"
     Me.txtTool.Text = Me.Tag
     Me.txtTool.Locked = True
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
+    Me.txtOutput.Text = ActiveCell.Address
     ConfigureTool
 End Sub
 
@@ -29,27 +29,6 @@ Private Sub ConfigureTool()
     isNetwork = (UCase$(Me.txtTool.Text) = "NETWORKDAYS")
     Me.lblEnd.Visible = isNetwork: Me.txtEnd.Visible = isNetwork
     Me.lblDays.Visible = Not isNetwork: Me.txtDays.Visible = Not isNetwork
-End Sub
-
-Private Sub cmdPickHolidays_Click()
-    PickRangeInto Me.txtHolidays, "Select optional holiday range"
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    PickRangeInto Me.txtOutput, "Select output cell"
-End Sub
-
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, "BeIndian Date Tool", Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
 End Sub
 
 Private Sub cmdCancel_Click()

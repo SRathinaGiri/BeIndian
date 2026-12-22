@@ -34,7 +34,7 @@ Private Sub UserForm_Initialize()
             Me.cmbFunction.List(Me.cmbFunction.ListCount - 1, 1) = CStr(i)
         End If
     Next i
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
+    Me.txtOutput.Text = ActiveCell.Address
     If Len(Me.Tag) > 0 Then
         For i = 0 To Me.cmbFunction.ListCount - 1
             If Me.cmbFunction.List(i) = Me.Tag Then
@@ -63,19 +63,6 @@ Private Sub cmdPickRange_Click()
         If Len(Me.txtArgs.Text) > 0 Then Me.txtArgs.Text = Me.txtArgs.Text & vbCrLf
         Me.txtArgs.Text = Me.txtArgs.Text & picked.Address(External:=True)
     End If
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox("Select output top-left cell", "BeIndian Function Launcher", Type:=8)
-    If Not picked Is Nothing Then Me.txtOutput.Text = picked.Cells(1, 1).Address(External:=True)
 CleanExit:
     Me.Show
     Exit Sub

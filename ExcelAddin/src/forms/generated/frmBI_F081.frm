@@ -17,8 +17,12 @@ Option Explicit
 Private Const FUNCTION_NAME As String = "BI_RelativeSizeFactor"
 Private Const PARAM_COUNT As Long = 4
 Private Const PARAM_LABELS As String = "categories|rowvalue|first|second"
-Private Const PARAM_TOOLTIPS As String = "Column of category data, such as CustomerID or VendorID.|Column of numeric values, such as Sales or Amount.|Largest rank used as numerator; usually 1 and must be >= 1.|Second largest rank used as denominator; usually 2 and must be greater than First."
 Private Const DESCRIPTION_TEXT As String = "Relative Size Factor compares the largest amount in each category with the next largest amount. Higher RSF values can highlight unusual dominance by one transaction or item within a category. Results are shown in descending RSF order."
+Private Const PARAM_HELP As String = "Column of category data, such as CustomerID or VendorID.  Example: $A$2:$A$5000|" & _
+    "Column of numeric values, such as Sales or Amount.  Example: $D$2:$D$5000|" & _
+    "Largest rank used as numerator; usually 1 and must be >= 1.  Example: 1|" & _
+    "Rank used as denominator; usually 2 (second largest). Enter 0 to compare the largest with the last (smallest) value.  Example: 2  or  0"
+Private Const OUTPUT_HELP As String = "Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.  Example: $H$2"
 
 Private Function BI_ParamLabel(ByVal index As Long) As String
     Dim labels() As String
@@ -30,15 +34,73 @@ Private Function BI_ParamLabel(ByVal index As Long) As String
     End If
 End Function
 
-Private Function BI_ParamToolTip(ByVal index As Long) As String
+
+Private Function BI_ParamHelp(ByVal index As Long) As String
     Dim tips() As String
-    tips = Split(PARAM_TOOLTIPS, "|")
-    If index <= UBound(tips) + 1 Then
-        BI_ParamToolTip = tips(index - 1)
-    Else
-        BI_ParamToolTip = BI_ParamLabel(index)
-    End If
+    tips = Split(PARAM_HELP, "|")
+    If index >= 1 And index <= UBound(tips) + 1 Then BI_ParamHelp = tips(index - 1)
 End Function
+
+' Mirrors Excel's Function Arguments dialog: the panel describes the focused argument (0 = Output).
+Private Sub BI_ShowArgHelp(ByVal index As Long)
+    Dim captionText As String
+    If index = 0 Then
+        captionText = "Output:  " & OUTPUT_HELP
+    Else
+        captionText = BI_ParamLabel(index) & ":  " & BI_ParamHelp(index)
+    End If
+    On Error Resume Next
+    Me.Controls("lblBIArgHelp").Caption = captionText
+    On Error GoTo 0
+End Sub
+
+Private Function BI_ArgHelpHeight() As Single
+    Dim i As Long, n As Long, h As Single
+    n = Len(OUTPUT_HELP) + 10
+    For i = 1 To PARAM_COUNT
+        If Len(BI_ParamLabel(i)) + Len(BI_ParamHelp(i)) + 3 > n Then n = Len(BI_ParamLabel(i)) + Len(BI_ParamHelp(i)) + 3
+    Next i
+    h = 20 + (n \ 85) * 12
+    If h < 32 Then h = 32
+    If h > 80 Then h = 80
+    BI_ArgHelpHeight = h
+End Function
+
+Private Sub BI_EnsureArgHelp(ByVal leftValue As Single, ByVal topValue As Single, ByVal widthValue As Single)
+    On Error Resume Next
+    Dim lbl As Object
+    Set lbl = Me.Controls("lblBIArgHelp")
+    If lbl Is Nothing Then Set lbl = Me.Controls.Add("Forms.Label.1", "lblBIArgHelp", True)
+    With lbl
+        .Left = leftValue
+        .Top = topValue
+        .Width = widthValue
+        .Height = BI_ArgHelpHeight()
+        .WordWrap = True
+        .BackStyle = 1
+        .BackColor = RGB(235, 241, 248)
+        .BorderStyle = 1
+        .BorderColor = RGB(189, 207, 228)
+        .Font.Size = 9
+        .ForeColor = RGB(40, 40, 40)
+        .Visible = True
+    End With
+    On Error GoTo 0
+    If PARAM_COUNT > 0 Then BI_ShowArgHelp 1 Else BI_ShowArgHelp 0
+End Sub
+
+Private Sub BI_ApplyArgTips()
+    Dim i As Long
+    On Error Resume Next
+    For i = 1 To PARAM_COUNT
+        Me.Controls("lblArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+        Me.Controls("txtArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+        Me.Controls("cboArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+    Next i
+    Me.Controls("lblOutput").ControlTipText = OUTPUT_HELP
+    Me.Controls("txtOutput").ControlTipText = OUTPUT_HELP
+    On Error GoTo 0
+End Sub
 
 Private Function BI_ControlExists(ByVal controlName As String) As Boolean
     On Error GoTo MissingControl
@@ -73,11 +135,6 @@ Private Sub BI_MoveControl(ByVal controlName As String, ByVal leftValue As Singl
     On Error GoTo 0
 End Sub
 
-Private Sub BI_SetControlTip(ByVal controlName As String, ByVal tipText As String)
-    On Error Resume Next
-    Me.Controls(controlName).ControlTipText = tipText
-    On Error GoTo 0
-End Sub
 
 Private Function BI_DisplayName() As String
     If Left$(FUNCTION_NAME, 3) = "BI_" Then
@@ -189,14 +246,14 @@ End Function
 Private Function BI_DefaultInputAddress() As String
     Dim selectedRange As Range
     Set selectedRange = BI_CurrentSelectionRange()
-    If Not selectedRange Is Nothing Then BI_DefaultInputAddress = selectedRange.Address(External:=True)
+    If Not selectedRange Is Nothing Then BI_DefaultInputAddress = selectedRange.Address
 End Function
 
 Private Function BI_DefaultOutputAddress() As String
     Dim selectedRange As Range
     Set selectedRange = BI_CurrentSelectionRange()
     If Not selectedRange Is Nothing Then
-        BI_DefaultOutputAddress = selectedRange.Cells(1, 1).Offset(0, selectedRange.Columns.Count).Address(External:=True)
+        BI_DefaultOutputAddress = selectedRange.Cells(1, 1).Offset(0, selectedRange.Columns.Count).Address
     End If
 End Function
 
@@ -282,8 +339,8 @@ Private Sub ConfigureGeneratedForm()
     Dim labelWidth As Single
     Dim inputLeft As Single
     Dim inputWidth As Single
-    Dim selectLeft As Single
     Dim formWidth As Single
+    Dim helpTop As Single
 
     Me.Caption = BI_DisplayName()
     BI_ApplySelectionDefaults
@@ -298,8 +355,7 @@ Private Sub ConfigureGeneratedForm()
     If labelWidth < 110 Then labelWidth = 110
     If labelWidth > 220 Then labelWidth = 220
     inputLeft = margin + labelWidth + 8
-    selectLeft = formWidth - margin - 54
-    inputWidth = selectLeft - inputLeft - 6
+    inputWidth = formWidth - margin - inputLeft
     If inputWidth < 190 Then inputWidth = 190
 
     BI_EnsureHeader
@@ -310,18 +366,10 @@ Private Sub ConfigureGeneratedForm()
     For i = 1 To 12
         BI_SetVisible "lblArg" & CStr(i), (i <= visibleParams)
         BI_SetVisible "txtArg" & CStr(i), (i <= visibleParams)
-        BI_SetVisible "cmdArg" & CStr(i), (i <= visibleParams)
         If i <= visibleParams Then
             BI_SetLabel "lblArg" & CStr(i), BI_ParamLabel(i)
             BI_MoveControl "lblArg" & CStr(i), margin, rowTop + (i - 1) * rowHeight + 2, labelWidth
             BI_MoveControl "txtArg" & CStr(i), inputLeft, rowTop + (i - 1) * rowHeight, inputWidth
-            BI_MoveControl "cmdArg" & CStr(i), selectLeft, rowTop + (i - 1) * rowHeight - 1, 54
-            BI_SetControlTip "lblArg" & CStr(i), BI_ParamToolTip(i)
-            BI_SetControlTip "txtArg" & CStr(i), BI_ParamToolTip(i)
-            BI_SetControlTip "cmdArg" & CStr(i), BI_ParamToolTip(i)
-            On Error Resume Next
-            Me.Controls("cmdArg" & CStr(i)).Caption = "..."
-            On Error GoTo 0
         End If
     Next i
 
@@ -329,10 +377,6 @@ Private Sub ConfigureGeneratedForm()
     BI_SetLabel "lblOutput", "Output"
     BI_MoveControl "lblOutput", margin, bottomTop + 2, labelWidth
     BI_MoveControl "txtOutput", inputLeft, bottomTop, inputWidth
-    BI_MoveControl "cmdOutput", selectLeft, bottomTop - 1, 54
-    On Error Resume Next
-    Me.Controls("cmdOutput").Caption = "..."
-    On Error GoTo 0
     BI_EnsureNewSheetOption inputLeft, bottomTop + 25, inputWidth
 
     buttonTop = bottomTop + 49
@@ -346,27 +390,17 @@ Private Sub ConfigureGeneratedForm()
     Me.Controls("lblBIDescription").Width = formWidth - (margin * 2)
     On Error GoTo 0
 
+    helpTop = descTop
+    If Len(DESCRIPTION_TEXT) > 0 Then helpTop = descTop + BI_DescriptionHeight() + 4
+    BI_EnsureArgHelp margin, helpTop, formWidth - (margin * 2)
+    BI_ApplyArgTips
+
     Me.Width = formWidth
-    Me.Height = descTop + BI_DescriptionHeight() + 28
+    Me.Height = helpTop + BI_ArgHelpHeight() + 30
 End Sub
 
 Private Sub UserForm_Initialize()
     ConfigureGeneratedForm
-End Sub
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, FUNCTION_NAME, Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
-End Sub
-Private Sub cmdOutput_Click()
-    PickRangeInto Me.txtOutput, "Select output top-left cell"
 End Sub
 Private Function TryParseRange(ByVal rawText As String, ByRef resultRange As Range) As Boolean
     On Error GoTo NotRange
@@ -576,19 +610,34 @@ End Sub
 Private Sub cmdRun_Click()
     RunFunction
 End Sub
-Private Sub cmdArg1_Click()
-    PickRangeInto Me.txtArg1, "Select argument 1 range"
-End Sub
 
-Private Sub cmdArg2_Click()
-    PickRangeInto Me.txtArg2, "Select argument 2 range"
+Private Sub txtOutput_Enter()
+    BI_ShowArgHelp 0
 End Sub
-
-Private Sub cmdArg3_Click()
-    PickRangeInto Me.txtArg3, "Select argument 3 range"
+Private Sub lblOutput_Click()
+    BI_ShowArgHelp 0
 End Sub
-
-Private Sub cmdArg4_Click()
-    PickRangeInto Me.txtArg4, "Select argument 4 range"
+Private Sub txtArg1_Enter()
+    BI_ShowArgHelp 1
 End Sub
-
+Private Sub lblArg1_Click()
+    BI_ShowArgHelp 1
+End Sub
+Private Sub txtArg2_Enter()
+    BI_ShowArgHelp 2
+End Sub
+Private Sub lblArg2_Click()
+    BI_ShowArgHelp 2
+End Sub
+Private Sub txtArg3_Enter()
+    BI_ShowArgHelp 3
+End Sub
+Private Sub lblArg3_Click()
+    BI_ShowArgHelp 3
+End Sub
+Private Sub txtArg4_Enter()
+    BI_ShowArgHelp 4
+End Sub
+Private Sub lblArg4_Click()
+    BI_ShowArgHelp 4
+End Sub

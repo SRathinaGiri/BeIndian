@@ -6,10 +6,10 @@ This repository contains the Excel Add-in version of BeIndian, implemented as a 
 
 ## Current Release
 
-- Version: `1.0.0 (Excel Add-in)`
-- Main add-in file: [`dist/BeIndian_Excel_Addin_v1.0.0.xlam`](dist/BeIndian_Excel_Addin_v1.0.0.xlam)
-- Macro workbook/source package: [`dist/BeIndian_Excel_Addin_Source_v1.0.0.xlsm`](dist/BeIndian_Excel_Addin_Source_v1.0.0.xlsm)
-- Help workbook: [`dist/BeIndian_Excel_Addin_Help_v1.0.0.xlsx`](dist/BeIndian_Excel_Addin_Help_v1.0.0.xlsx)
+- Version: `1.1.0 (Excel Add-in)`
+- Main add-in file: [`dist/BeIndian_Excel_Addin_v1.1.0.xlam`](dist/BeIndian_Excel_Addin_v1.1.0.xlam)
+- Macro workbook/source package: [`dist/BeIndian_Excel_Addin_Source_v1.1.0.xlsm`](dist/BeIndian_Excel_Addin_Source_v1.1.0.xlsm)
+- Help workbook: [`dist/BeIndian_Excel_Addin_Help_v1.1.0.xlsx`](dist/BeIndian_Excel_Addin_Help_v1.1.0.xlsx)
 
 ## Screenshots
 
@@ -21,9 +21,9 @@ The add-in adds a **BeIndian** ribbon tab with tools grouped for audit workflows
 
 - Forensic Audit: score templates, Altman Z-Score, Beneish M-Score, Ohlson O-Score, Piotroski F-Score, Benford tests, related-party style tests, round-number tests, duplication tests.
 - Audit Sampling: MUS sample size, extraction, and evaluation helpers.
-- Audit: duplicate, unique, missing-number, formula-list, fuzzy matching, and Luhn checks.
-- Statistics: descriptive statistics, ANOVA, correlation, covariance, regression, histogram, moving average, smoothing, ranking, top/bottom tests, Z-score.
-- Financial: EMI, fixed deposit, depreciation, payback, and discounted payback schedules.
+- Audit: duplicate, unique, missing-number, formula-list, fuzzy matching, Luhn checks, and debtors bill-to-bill FIFO settlement (`BI_DebtorsFIFO`).
+- Statistics: descriptive statistics, ANOVA, correlation, covariance, regression, histogram, moving average, smoothing, ranking, top/bottom tests (including top N per category, `BI_TopNByCategory`), Z-score.
+- Financial: EMI, fixed deposit, depreciation, payback, discounted payback schedules, and product-method interest on dated balances (`BI_ProductInterest`).
 - Array: array matching, filtering, sorting, row occurrence, and related utilities.
 - Data: consolidate, pivot, unpivot, summary, and running total.
 - Date: financial year, quarter, Indian workday/network-day helpers, and calendars.
@@ -41,15 +41,15 @@ Both versions use `BI_` function names. If both are loaded together, Excel may r
 
 Use one version at a time:
 
-- Use `BeIndian_Excel_Addin_v1.0.0.xlam` for Excel 2019, Excel 2021, and Microsoft 365 on Windows.
+- Use `BeIndian_Excel_Addin_v1.1.0.xlam` for Excel 2019, Excel 2021, and Microsoft 365 on Windows.
 - Use the `.xltx` LAMBDA template in Excel versions that support LAMBDA functions.
 
 ## Installation
 
-1. Download `dist/BeIndian_Excel_Addin_v1.0.0.xlam`.
+1. Download `dist/BeIndian_Excel_Addin_v1.1.0.xlam`.
 2. In Excel, open **File > Options > Add-ins**.
 3. Choose **Excel Add-ins** in the Manage box and click **Go**.
-4. Click **Browse**, select `BeIndian_Excel_Addin_v1.0.0.xlam`, and enable it.
+4. Click **Browse**, select `BeIndian_Excel_Addin_v1.1.0.xlam`, and enable it.
 5. If Windows blocks macros, right-click the downloaded `.xlam`, open **Properties**, choose **Unblock**, then reopen Excel.
 
 For frequent use, place the `.xlam` in a trusted folder or Excel's AddIns folder before enabling it.
@@ -58,6 +58,9 @@ For frequent use, place the `.xlam` in a trusted folder or Excel's AddIns folder
 
 - Select the input cell or range before opening a tool form.
 - Forms normally prefill the input from the current Excel selection.
+- Every input and output box is an Excel range selector (RefEdit), like the Analysis ToolPak dialogs: click in the box and drag over cells on any sheet, or use the collapse button at its right edge. Plain values such as `10` or `TRUE` can still be typed directly.
+- Each form has an argument help panel, like Excel's Function Arguments dialog: click in a box (or on its label) to see what that argument expects, with an example. The same text appears as a tooltip.
+- Top N, Bottom N, Top Percent and Bottom Percent take an optional `HasHeader` argument. Set it to `TRUE` when the selected range includes a header row; the header is kept on top and not ranked.
 - Output defaults to the cell or range one column to the right.
 - Use the **New sheet** option when you want results written to a separate sheet without changing the source sheet.
 - For score models such as Altman, Beneish, Ohlson, and Piotroski, first create the score template, enter the required values, then run the calculation.

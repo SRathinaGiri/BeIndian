@@ -17,20 +17,7 @@ Option Explicit
 
 Private Sub UserForm_Initialize()
     Me.cmdCancel.Caption = "Close"
-    Me.txtOutput.Text = ActiveCell.Address(External:=True)
-End Sub
-
-Private Sub cmdPickOutput_Click()
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox("Select the output top-left cell", "BeIndian EMI Schedule", Type:=8)
-    If Not picked Is Nothing Then Me.txtOutput.Text = picked.Cells(1, 1).Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
+    Me.txtOutput.Text = ActiveCell.Address
 End Sub
 
 Private Sub cmdCancel_Click()

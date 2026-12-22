@@ -18,6 +18,10 @@ Private Const FUNCTION_NAME As String = "BI_EndsWith"
 Private Const PARAM_COUNT As Long = 3
 Private Const PARAM_LABELS As String = "FindText|WithinText|CaseSensitive"
 Private Const DESCRIPTION_TEXT As String = "Returns whether one text ends with another text."
+Private Const PARAM_HELP As String = "Text the value should end with. A range checks each cell.  Example: LTD|" & _
+    "Text or cell(s) to test.  Example: $A$2:$A$100|" & _
+    "TRUE to match upper/lower case exactly.  Example: FALSE"
+Private Const OUTPUT_HELP As String = "Top-left cell where the result is written. Tick New sheet to write to a new worksheet instead.  Example: $H$2"
 
 Private Function BI_ParamLabel(ByVal index As Long) As String
     Dim labels() As String
@@ -28,6 +32,73 @@ Private Function BI_ParamLabel(ByVal index As Long) As String
         BI_ParamLabel = "Argument " & CStr(index)
     End If
 End Function
+
+Private Function BI_ParamHelp(ByVal index As Long) As String
+    Dim tips() As String
+    tips = Split(PARAM_HELP, "|")
+    If index >= 1 And index <= UBound(tips) + 1 Then BI_ParamHelp = tips(index - 1)
+End Function
+
+' Mirrors Excel's Function Arguments dialog: the panel describes the focused argument (0 = Output).
+Private Sub BI_ShowArgHelp(ByVal index As Long)
+    Dim captionText As String
+    If index = 0 Then
+        captionText = "Output:  " & OUTPUT_HELP
+    Else
+        captionText = BI_ParamLabel(index) & ":  " & BI_ParamHelp(index)
+    End If
+    On Error Resume Next
+    Me.Controls("lblBIArgHelp").Caption = captionText
+    On Error GoTo 0
+End Sub
+
+Private Function BI_ArgHelpHeight() As Single
+    Dim i As Long, n As Long, h As Single
+    n = Len(OUTPUT_HELP) + 10
+    For i = 1 To PARAM_COUNT
+        If Len(BI_ParamLabel(i)) + Len(BI_ParamHelp(i)) + 3 > n Then n = Len(BI_ParamLabel(i)) + Len(BI_ParamHelp(i)) + 3
+    Next i
+    h = 20 + (n \ 85) * 12
+    If h < 32 Then h = 32
+    If h > 80 Then h = 80
+    BI_ArgHelpHeight = h
+End Function
+
+Private Sub BI_EnsureArgHelp(ByVal leftValue As Single, ByVal topValue As Single, ByVal widthValue As Single)
+    On Error Resume Next
+    Dim lbl As Object
+    Set lbl = Me.Controls("lblBIArgHelp")
+    If lbl Is Nothing Then Set lbl = Me.Controls.Add("Forms.Label.1", "lblBIArgHelp", True)
+    With lbl
+        .Left = leftValue
+        .Top = topValue
+        .Width = widthValue
+        .Height = BI_ArgHelpHeight()
+        .WordWrap = True
+        .BackStyle = 1
+        .BackColor = RGB(235, 241, 248)
+        .BorderStyle = 1
+        .BorderColor = RGB(189, 207, 228)
+        .Font.Size = 9
+        .ForeColor = RGB(40, 40, 40)
+        .Visible = True
+    End With
+    On Error GoTo 0
+    If PARAM_COUNT > 0 Then BI_ShowArgHelp 1 Else BI_ShowArgHelp 0
+End Sub
+
+Private Sub BI_ApplyArgTips()
+    Dim i As Long
+    On Error Resume Next
+    For i = 1 To PARAM_COUNT
+        Me.Controls("lblArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+        Me.Controls("txtArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+        Me.Controls("cboArg" & CStr(i)).ControlTipText = BI_ParamHelp(i)
+    Next i
+    Me.Controls("lblOutput").ControlTipText = OUTPUT_HELP
+    Me.Controls("txtOutput").ControlTipText = OUTPUT_HELP
+    On Error GoTo 0
+End Sub
 
 Private Function BI_ControlExists(ByVal controlName As String) As Boolean
     On Error GoTo MissingControl
@@ -173,14 +244,14 @@ End Function
 Private Function BI_DefaultInputAddress() As String
     Dim selectedRange As Range
     Set selectedRange = BI_CurrentSelectionRange()
-    If Not selectedRange Is Nothing Then BI_DefaultInputAddress = selectedRange.Address(External:=True)
+    If Not selectedRange Is Nothing Then BI_DefaultInputAddress = selectedRange.Address
 End Function
 
 Private Function BI_DefaultOutputAddress() As String
     Dim selectedRange As Range
     Set selectedRange = BI_CurrentSelectionRange()
     If Not selectedRange Is Nothing Then
-        BI_DefaultOutputAddress = selectedRange.Cells(1, 1).Offset(0, selectedRange.Columns.Count).Address(External:=True)
+        BI_DefaultOutputAddress = selectedRange.Cells(1, 1).Offset(0, selectedRange.Columns.Count).Address
     End If
 End Function
 
@@ -458,8 +529,8 @@ Private Sub ConfigureGeneratedForm()
     Dim labelWidth As Single
     Dim inputLeft As Single
     Dim inputWidth As Single
-    Dim selectLeft As Single
     Dim formWidth As Single
+    Dim helpTop As Single
 
     Me.Caption = BI_DisplayName()
     BI_ApplySelectionDefaults
@@ -474,8 +545,7 @@ Private Sub ConfigureGeneratedForm()
     If labelWidth < 110 Then labelWidth = 110
     If labelWidth > 220 Then labelWidth = 220
     inputLeft = margin + labelWidth + 8
-    selectLeft = formWidth - margin - 54
-    inputWidth = selectLeft - inputLeft - 6
+    inputWidth = formWidth - margin - inputLeft
     If inputWidth < 190 Then inputWidth = 190
 
     BI_EnsureHeader
@@ -486,21 +556,15 @@ Private Sub ConfigureGeneratedForm()
     For i = 1 To 12
         BI_SetVisible "lblArg" & CStr(i), (i <= visibleParams)
         BI_SetVisible "txtArg" & CStr(i), (i <= visibleParams)
-        BI_SetVisible "cmdArg" & CStr(i), (i <= visibleParams)
         If i <= visibleParams Then
             BI_SetLabel "lblArg" & CStr(i), BI_ParamLabel(i)
             BI_MoveControl "lblArg" & CStr(i), margin, rowTop + (i - 1) * rowHeight + 2, labelWidth
             If BI_ArgumentUsesSelector(i) Then
                 BI_SetVisible "txtArg" & CStr(i), False
-                BI_SetVisible "cmdArg" & CStr(i), False
                 BI_EnsureArgumentSelector i, inputLeft, rowTop + (i - 1) * rowHeight, inputWidth
             Else
                 BI_SetVisible "cboArg" & CStr(i), False
                 BI_MoveControl "txtArg" & CStr(i), inputLeft, rowTop + (i - 1) * rowHeight, inputWidth
-                BI_MoveControl "cmdArg" & CStr(i), selectLeft, rowTop + (i - 1) * rowHeight - 1, 54
-                On Error Resume Next
-                Me.Controls("cmdArg" & CStr(i)).Caption = "..."
-                On Error GoTo 0
             End If
         End If
     Next i
@@ -509,10 +573,6 @@ Private Sub ConfigureGeneratedForm()
     BI_SetLabel "lblOutput", "Output"
     BI_MoveControl "lblOutput", margin, bottomTop + 2, labelWidth
     BI_MoveControl "txtOutput", inputLeft, bottomTop, inputWidth
-    BI_MoveControl "cmdOutput", selectLeft, bottomTop - 1, 54
-    On Error Resume Next
-    Me.Controls("cmdOutput").Caption = "..."
-    On Error GoTo 0
     BI_EnsureNewSheetOption inputLeft, bottomTop + 25, inputWidth
 
     buttonTop = bottomTop + 49
@@ -526,27 +586,17 @@ Private Sub ConfigureGeneratedForm()
     Me.Controls("lblBIDescription").Width = formWidth - (margin * 2)
     On Error GoTo 0
 
+    helpTop = descTop
+    If Len(DESCRIPTION_TEXT) > 0 Then helpTop = descTop + BI_DescriptionHeight() + 4
+    BI_EnsureArgHelp margin, helpTop, formWidth - (margin * 2)
+    BI_ApplyArgTips
+
     Me.Width = formWidth
-    Me.Height = descTop + BI_DescriptionHeight() + 28
+    Me.Height = helpTop + BI_ArgHelpHeight() + 30
 End Sub
 
 Private Sub UserForm_Initialize()
     ConfigureGeneratedForm
-End Sub
-Private Sub PickRangeInto(ByVal targetTextBox As Object, ByVal prompt As String)
-    On Error GoTo ErrHandler
-    Dim picked As Range
-    Me.Hide
-    Set picked = Application.InputBox(prompt, FUNCTION_NAME, Type:=8)
-    If Not picked Is Nothing Then targetTextBox.Text = picked.Address(External:=True)
-CleanExit:
-    Me.Show
-    Exit Sub
-ErrHandler:
-    Resume CleanExit
-End Sub
-Private Sub cmdOutput_Click()
-    PickRangeInto Me.txtOutput, "Select output top-left cell"
 End Sub
 Private Function TryParseRange(ByVal rawText As String, ByRef resultRange As Range) As Boolean
     On Error GoTo NotRange
@@ -761,15 +811,28 @@ End Sub
 Private Sub cmdRun_Click()
     RunFunction
 End Sub
-Private Sub cmdArg1_Click()
-    PickRangeInto Me.txtArg1, "Select argument 1 range"
-End Sub
 
-Private Sub cmdArg2_Click()
-    PickRangeInto Me.txtArg2, "Select argument 2 range"
+Private Sub txtOutput_Enter()
+    BI_ShowArgHelp 0
 End Sub
-
-Private Sub cmdArg3_Click()
-    PickRangeInto Me.txtArg3, "Select argument 3 range"
+Private Sub lblOutput_Click()
+    BI_ShowArgHelp 0
 End Sub
-
+Private Sub txtArg1_Enter()
+    BI_ShowArgHelp 1
+End Sub
+Private Sub lblArg1_Click()
+    BI_ShowArgHelp 1
+End Sub
+Private Sub txtArg2_Enter()
+    BI_ShowArgHelp 2
+End Sub
+Private Sub lblArg2_Click()
+    BI_ShowArgHelp 2
+End Sub
+Private Sub txtArg3_Enter()
+    BI_ShowArgHelp 3
+End Sub
+Private Sub lblArg3_Click()
+    BI_ShowArgHelp 3
+End Sub
